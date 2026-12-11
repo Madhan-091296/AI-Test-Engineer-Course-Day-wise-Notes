@@ -1,0 +1,6 @@
+{
+  "base_url": "https://www.saucedemo.com",
+  "playground_url": "https://the-internet.herokuapp.com",
+  "browser": "chrome",
+  "timeout": 10
+}

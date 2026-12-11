@@ -1,0 +1,8 @@
+pytest>=8.0
+pytest-html>=4.1
+requests>=2.31
+jsonschema>=4.21
+locust>=2.20
+pytest-playwright>=0.5
+pillow>=10.0
+axe-playwright-python>=0.1.4

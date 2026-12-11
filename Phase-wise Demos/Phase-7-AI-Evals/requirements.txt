@@ -1,0 +1,4 @@
+anthropic>=0.60
+pydantic>=2.6
+chromadb>=0.5
+pytest>=8.0

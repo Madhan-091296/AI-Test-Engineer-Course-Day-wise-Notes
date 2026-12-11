@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="329" viewBox="0 0 900 329" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<rect x="1" y="1" width="898" height="327" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+<text x="450.0" y="36" font-size="22" font-weight="bold" fill="#1F2937" text-anchor="middle">Selenium vs Playwright</text>
+<text x="450.0" y="60" font-size="14" fill="#4B5563" text-anchor="middle">Know both: many teams use each</text>
+<rect x="40.0" y="84.0" width="380.0" height="219.0" rx="14" fill="#FFF1D6" stroke="#E08A00" stroke-width="2"/>
+<rect x="40" y="84" width="380" height="50" rx="14" fill="#E08A00"/>
+<rect x="40" y="114" width="380" height="20" fill="#E08A00"/>
+<text x="230.0" y="117.0" font-size="18" font-weight="bold" fill="#FFFFFF" text-anchor="middle">🚗  Selenium</text>
+<circle cx="60" cy="155" r="4.5" fill="#E08A00"/>
+<text x="74.0" y="160.0" font-size="14" font-weight="normal" fill="#1F2937" text-anchor="start">You add explicit waits</text>
+<circle cx="60" cy="184" r="4.5" fill="#E08A00"/>
+<text x="74.0" y="189.0" font-size="14" font-weight="normal" fill="#1F2937" text-anchor="start">Plain assert, no retry</text>
+<circle cx="60" cy="213" r="4.5" fill="#E08A00"/>
+<text x="74.0" y="218.0" font-size="14" font-weight="normal" fill="#1F2937" text-anchor="start">Chrome, Firefox, Edge, Safari</text>
+<circle cx="60" cy="242" r="4.5" fill="#E08A00"/>
+<text x="74.0" y="247.0" font-size="14" font-weight="normal" fill="#1F2937" text-anchor="start">Grid, huge community since 2004</text>
+<circle cx="60" cy="271" r="4.5" fill="#E08A00"/>
+<text x="74.0" y="276.0" font-size="14" font-weight="normal" fill="#1F2937" text-anchor="start">Mobile via Appium</text>
+<rect x="480.0" y="84.0" width="380.0" height="219.0" rx="14" fill="#D5F5F1" stroke="#0F9C8C" stroke-width="2"/>
+<rect x="480" y="84" width="380" height="50" rx="14" fill="#0F9C8C"/>
+<rect x="480" y="114" width="380" height="20" fill="#0F9C8C"/>
+<text x="670.0" y="117.0" font-size="18" font-weight="bold" fill="#FFFFFF" text-anchor="middle">🎭  Playwright</text>
+<circle cx="500" cy="155" r="4.5" fill="#0F9C8C"/>
+<text x="514.0" y="160.0" font-size="14" font-weight="normal" fill="#1F2937" text-anchor="start">Waits automatically</text>
+<circle cx="500" cy="184" r="4.5" fill="#0F9C8C"/>
+<text x="514.0" y="189.0" font-size="14" font-weight="normal" fill="#1F2937" text-anchor="start">expect() retries until true</text>
+<circle cx="500" cy="213" r="4.5" fill="#0F9C8C"/>
+<text x="514.0" y="218.0" font-size="14" font-weight="normal" fill="#1F2937" text-anchor="start">Chromium, Firefox, WebKit</text>
+<circle cx="500" cy="242" r="4.5" fill="#0F9C8C"/>
+<text x="514.0" y="247.0" font-size="14" font-weight="normal" fill="#1F2937" text-anchor="start">Codegen, trace viewer, network mocking</text>
+<circle cx="500" cy="271" r="4.5" fill="#0F9C8C"/>
+<text x="514.0" y="276.0" font-size="14" font-weight="normal" fill="#1F2937" text-anchor="start">Web only (mobile emulation)</text>
+<circle cx="450.0" cy="193.5" r="28" fill="#1F2937"/>
+<text x="450.0" y="199.5" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">VS</text>
+</svg>
