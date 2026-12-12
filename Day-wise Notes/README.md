@@ -17,7 +17,7 @@ Manual testing and automation testing with AI tools, from basics to pro, plus te
 | AI assistants and models | Claude, ChatGPT, Gemini, GitHub Copilot; Claude API; Amazon Bedrock |
 | Manual testing and management | Jira, TestRail, Zephyr, Xray |
 | Automation | Python, Selenium WebDriver, Playwright, Pytest, Postman and Newman, Python Requests, Locust, JMeter (overview), Appium (overview), axe-core |
-| AI engineering | Streamlit, MCP and the MCP Inspector, Playwright MCP, LangChain, LangGraph, Bedrock Agents, Chroma |
+| AI engineering | Streamlit, MCP and the MCP Inspector, Playwright MCP, Playwright Test Agents, LangChain, LangGraph, Bedrock Agents, Chroma |
 | AI evaluation | DeepEval, Ragas, promptfoo, LangSmith, Langfuse, custom LLM judges |
 | Delivery | Git and GitHub, GitHub Actions, Jenkins, Docker, Kubernetes and cloud (overview) |
 
@@ -130,9 +130,9 @@ Click a topic to open that day's full notes.
 | Day | Topic | What you learn | Hands-on lab |
 | --- | --- | --- | --- |
 | 30 | [LLM APIs and a Test Generator App](Phase-6-Building-AI-Agents/Day-30-LLM-APIs-and-Test-Generator-App.md) | LLM APIs, keys, messages, structured output, tool calling, cost and rate limits | Streamlit app: requirement in, test cases out as Excel |
-| 31 | [Agent Fundamentals and Your First Testing Agent](Phase-6-Building-AI-Agents/Day-31-Agent-Fundamentals.md) | The agent loop; tools; memory; stop conditions; guardrails; agentic vs scripted testing | A Python agent that explores a site with Playwright and proposes test cases |
+| 31 | [Agent Fundamentals and Your First Testing Agent](Phase-6-Building-AI-Agents/Day-31-Agent-Fundamentals.md) | The agent loop; tools; memory; stop conditions; guardrails; agentic vs scripted testing; tool development (contracts, safe actions, one definition for Claude, MCP, Bedrock and LangChain, tool tests and evals) | A Python agent that explores a site with Playwright and proposes test cases; two production-quality tools with 33 tests |
 | 32 | [MCP (Model Context Protocol) for Testers](Phase-6-Building-AI-Agents/Day-32-MCP-for-Testers.md) | MCP hosts, clients and servers; Playwright MCP; security; testing servers with the MCP Inspector | Drive a browser in plain English; build and inspect a test-runner MCP server |
-| 33 | [Browser Agents and Plain-English Tests](Phase-6-Building-AI-Agents/Day-33-Browser-Agents-and-Plain-English-Tests.md) | Plain-English test runners; browser agents; self-healing locators; reliability, determinism and cost | Run English test cases end to end; add a verified self-healing locator |
+| 33 | [Browser Agents and Plain-English Tests](Phase-6-Building-AI-Agents/Day-33-Browser-Agents-and-Plain-English-Tests.md) | Plain-English test runners; browser agents; self-healing locators; Playwright Test Agents (planner, generator, healer) from a user story | Run English test cases end to end; add a verified self-healing locator; story → plan → tests → healing with Playwright Test Agents |
 | 34 | [Multi-Agent Systems and Agent Frameworks](Phase-6-Building-AI-Agents/Day-34-Multi-Agent-Systems.md) | Multi-agent patterns; frameworks overview; human approval; guardrails; cost and latency | Planner → approval → executor → reporter regression pipeline |
 | 35 | [LangChain and LangGraph](Phase-6-Building-AI-Agents/Day-35-LangChain-and-LangGraph.md) | LangChain blocks, LCEL, structured output, retrievers and RAG, tools and agents; LangGraph state, edges, checkpointers, interrupts | LCEL chains, RAG, a tool agent and a LangGraph workflow with human approval; offline tests with fake models |
 | 36 | [Amazon Bedrock and Bedrock Agents](Phase-6-Building-AI-Agents/Day-36-Amazon-Bedrock-and-Bedrock-Agents.md) | Amazon Bedrock, Converse API, Anthropic SDK on Bedrock, Knowledge Bases, Guardrails, Bedrock Agents, AgentCore | Converse tool loop; create, invoke, trace and clean up a Bedrock Agent; Phase 6 review |
@@ -144,7 +144,7 @@ Click a topic to open that day's full notes.
 | 37 | [Testing AI Applications](Phase-7-Testing-AI-Systems-and-Evals/Day-37-Testing-AI-Applications.md) | Why LLM output varies; how test strategy changes; golden datasets; metrics for chatbots, RAG apps and agents | Build a 30-case golden dataset for a support chatbot and score a bot |
 | 38 | [Hallucinations and RAG Testing](Phase-7-Testing-AI-Systems-and-Evals/Day-38-Hallucinations-and-RAG-Testing.md) | Hallucination types and causes; detection; grounding and citations; RAG metrics; embeddings and Chroma | Build a small RAG bot, seed hallucination traps, measure how often it falls for them |
 | 39 | [LLM-as-a-Judge](Phase-7-Testing-AI-Systems-and-Evals/Day-39-LLM-as-a-Judge.md) | Rubrics; scoring vs pairwise; judge prompts; judge biases; calibration against human labels | Build a judge and measure agreement with your own ratings |
-| 40 | [Eval Tools and Regression Evals](Phase-7-Testing-AI-Systems-and-Evals/Day-40-Eval-Tools-and-Regression-Evals.md) | DeepEval, Ragas, promptfoo, LangSmith, Langfuse; metrics and thresholds; evals in Pytest | An eval suite that fails the build when a prompt change lowers quality |
+| 40 | [Eval Tools and Regression Evals](Phase-7-Testing-AI-Systems-and-Evals/Day-40-Eval-Tools-and-Regression-Evals.md) | DeepEval, Ragas, promptfoo, LangSmith, Langfuse; metrics and thresholds; evals in Pytest; end-to-end evaluation of an AI app through its UI and API | An eval suite that fails the build on a worse prompt; an automated API + UI eval of a chat app with layered scoring |
 | 41 | [Testing Agents and AI Safety](Phase-7-Testing-AI-Systems-and-Evals/Day-41-Testing-Agents-and-AI-Safety.md) | Agent metrics and trajectories; prompt injection; jailbreaks; red teaming; bias; PII leakage; guardrail testing | Red-team the bot and the pipeline; findings report; Phase 7 review |
 
 ### Phase 8: CI/CD, Capstone and Career (Days 42-45)
@@ -154,7 +154,7 @@ Click a topic to open that day's full notes.
 | 42 | [Git and CI/CD](Phase-8-CICD-Capstone-and-Career/Day-42-Git-and-CICD.md) | Git workflow; CI/CD; GitHub Actions and Jenkins; Docker; Kubernetes and cloud basics; eval gates | Run the framework and eval suite in a GitHub Actions pipeline |
 | 43 | [Capstone Build](Phase-8-CICD-Capstone-and-Career/Day-43-Capstone-Build.md) | Capstone options: AI-assisted framework, plain-English agent, or test generator with evals | Full day of guided capstone work |
 | 44 | [Capstone Finish and Presentations](Phase-8-CICD-Capstone-and-Career/Day-44-Capstone-Presentations.md) | Presenting technical work: story, demo, metrics, limitations; peer review | Capstone presentations |
-| 45 | [Career and Interview Preparation](Phase-8-CICD-Capstone-and-Career/Day-45-Career-and-Interview-Preparation.md) | AI-era QA roles; resume and GitHub portfolio; interview rounds and question bank | Mock interview, final exam and certificates |
+| 45 | [Career and Interview Preparation](Phase-8-CICD-Capstone-and-Career/Day-45-Career-and-Interview-Preparation.md) | AI-era QA roles; resume and GitHub portfolio; interview rounds and question bank; the product-company track ([Interview-Prep](../Interview-Prep/README.md)) | Mock interview, final exam and certificates |
 
 ## Assessment plan
 

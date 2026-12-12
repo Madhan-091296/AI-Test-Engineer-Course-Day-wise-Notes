@@ -8,8 +8,8 @@ An **eval** is a test suite for AI quality: a dataset, metrics and thresholds, r
 
 | Block | Time | What happens |
 | --- | --- | --- |
-| Concepts | 45 min | What evals are, eval tools, metrics and thresholds, datasets, tracing and production monitoring |
-| Hands-on lab | 90 min | A Pytest eval suite with thresholds that catches a bad prompt change |
+| Concepts | 60 min | What evals are, eval tools, metrics and thresholds, datasets, tracing and monitoring; evaluating an AI app end to end through its UI and API |
+| Hands-on lab | 105 min | A Pytest eval suite that catches a bad prompt change; an end-to-end eval of a chat app through its API and UI |
 | Recap and assignment | 15 min | Quiz review, assignment brief |
 
 **Learning objectives.** After today you can:
@@ -19,6 +19,7 @@ An **eval** is a test suite for AI quality: a dataset, metrics and thresholds, r
 3. Choose metrics and set thresholds with the business.
 4. Run evals inside Pytest with per-category and critical-case gates.
 5. Show a prompt change failing the eval suite, and explain why.
+6. Automate the evaluation of a deployed AI app through its API and UI, with layered scoring (rules, semantic similarity, LLM judge, latency) and a release gate.
 
 **Before you start.** Days 37 to 39 done: golden dataset, bot and calibrated judge.
 
@@ -106,7 +107,48 @@ Tracing records every step of an AI request: the prompt, retrieved chunks, tool 
 - **Datasets** are versioned with the prompt; every production failure becomes a new case.
 - **Cost:** evals call models; keep a fast "smoke eval" (20 cases) for every commit and the full eval nightly or before release.
 
-## 4. Hands-on lab: an eval suite that catches a bad prompt (90 min)
+## 4. Evaluating an AI app end to end, through its UI and API
+
+So far the evals called the bot as a Python function. In real projects the AI feature is inside an application: a chat widget on a web page, behind an API, built by another team. You test it the way users and other systems use it, exactly like any other application, then score the answers.
+
+```
+ golden cases ──▶ API test (requests) ─┐
+ (question,                            ├─▶ answer + latency ─▶ scorers ─▶ per-case results ─▶ gate + report
+  reference,  ──▶ UI test (Playwright) ┘                       1 rules      pass/fail          (pass rate,
+  must, must_not)                                              2 similarity                     critical cases,
+                                                               3 judge (optional)               latency P95,
+                                                               4 latency                        consistency)
+```
+
+### Two ways in
+
+| Way | What it checks | Tool |
+| --- | --- | --- |
+| **API** | Answer quality for every case, response format (contract), input validation (empty, too long), latency | Python `requests` + Pytest |
+| **UI** | What the user actually sees: the reply appears, the question is shown, the input clears, the history is kept, no browser console errors | Playwright: type, send, wait for the new reply, read it |
+
+Run all cases through the API (fast), and a smaller set of critical cases through the UI (slower but closest to the user).
+
+### Layered scoring: why one score is never enough
+
+| Layer | Catches | Misses | Cost |
+| --- | --- | --- | --- |
+| **Rules** (must / must-not include) | Wrong numbers and forbidden claims ("30 days", "1800-...") | Correct paraphrases with different words | Free, instant |
+| **Semantic similarity** to a reference answer (embeddings, cosine) | Off-topic or invented answers; accepts paraphrases | Small factual changes in otherwise similar sentences | Free (local model) |
+| **LLM judge** (Day 39) | Subtle correctness and support problems | Its own biases; must be calibrated | Costs money |
+| **Latency** | Slow answers | | Free |
+
+Real result from the demo: with planted hallucinations, the wrong answer "Items can be returned within **30** days" scored **0.954** similarity to the correct "14 days" reference. Similarity alone would have passed it; the rule caught it. A fake phone number scored only 0.375 similarity, and both layers caught it. Use the layers together.
+
+### The gate and the report
+
+Thresholds, as on Day 40's eval suite: every critical case passes, overall pass rate ≥ 90%, latency P95 under the agreed limit, and the same pass/fail across repeated runs (`E2E_RUNS=3` for a real LLM). The suite writes `reports/e2e_eval.md`, a per-case table of question, answer, rule result, similarity and pass/fail, which a product owner can read.
+
+The same suite tests any deployment: point it at a running app with `CHAT_URL=https://...` instead of starting the local one.
+
+## 5. Hands-on lab (105 min)
+
+### Part A: An eval suite that catches a bad prompt (70 min)
 
 ### Project layout
 
@@ -248,13 +290,23 @@ markers =
 4. Write the result as a short release note: "Prompt v2 rejected: ..." with numbers (10 min).
 5. Optional: run the same comparison in promptfoo with the YAML from section 2 and view it side by side (20 min).
 
-## 5. Assignment (due before Day 41)
+### Part B: End-to-end eval of a chat app through its API and UI (35 min)
+
+In the Phase 7 demo folder ([`chat_app/` and `e2e_eval/`](../../Phase-wise%20Demos/Phase-7-AI-Evals/README.md)):
+
+1. Start the app and use it by hand: `python -m chat_app.server`, open http://localhost:8765 and ask three questions.
+2. Run the suite against the offline `demo` backend: `pytest e2e_eval -o addopts=`. Open `reports/e2e_eval.md`.
+3. Run it against the `buggy` backend (planted hallucinations): `CHAT_BACKEND=buggy pytest e2e_eval -o addopts=` (PowerShell: `$env:CHAT_BACKEND="buggy"`). Which layer caught each hallucination? Find the case where similarity alone would have passed a wrong answer.
+4. With Claude access, run it against the real bot: `CHAT_BACKEND=rag E2E_RUNS=3 E2E_JUDGE=1 pytest e2e_eval -o addopts=`.
+
+## 6. Assignment (due before Day 41)
 
 1. Add a "smoke eval" marker with 10 cases that runs in under 2 minutes, for every commit.
 2. Add latency to the results and a gate: P95 answer time under your agreed limit.
 3. Try DeepEval or Ragas on 5 of your RAG cases from Day 38 (configure the judge model) and compare its faithfulness scores with your Day 38 judge.
+4. Add 5 cases to `data/e2e_cases.csv` (including 2 multi-part questions), tune `SIMILARITY_THRESHOLD` using the scores of correct and wrong answers, and justify the value you chose.
 
-## 6. Quiz
+## 7. Quiz
 
 <details><summary>1. What is the difference between offline and online evals?</summary>
 
@@ -292,7 +344,19 @@ The business owner, with QA proposing values based on data and risk.
 
 </details>
 
-## 7. Interview questions with model answers
+<details><summary>7. Why test an AI feature through its UI and API, not only by calling the model?</summary>
+
+Users and other systems reach it through the app: the UI may not show the reply, the API may break its format or validation, and latency includes the whole stack. Testing end to end checks what users actually get.
+
+</details>
+
+<details><summary>8. Why is semantic similarity alone not enough to score answers?</summary>
+
+A wrong answer can be almost identical in wording to the right one: "returns within 30 days" scored 0.954 similarity to the "14 days" reference. Rules catch wrong facts; similarity accepts paraphrases; a judge handles subtle cases.
+
+</details>
+
+## 8. Interview questions with model answers
 
 <details><summary>1. How do you prevent quality regressions when prompts or models change?</summary>
 
@@ -312,10 +376,17 @@ Tracing every request, tracking latency percentiles, cost, error and refusal rat
 
 </details>
 
-## 8. Recap
+<details><summary>4. How would you automate testing of a chatbot in a web application?</summary>
+
+A golden dataset with questions, reference answers and must/must-not facts; Pytest tests that ask every question through the API and critical ones through the UI with Playwright; layered scoring with rules, semantic similarity and a calibrated LLM judge; latency and repeated runs for consistency; a gate on critical cases, pass rate and P95 latency; and a readable per-case report, all running in CI against any deployed environment.
+
+</details>
+
+## 9. Recap
 
 1. Evals are test suites for AI quality: dataset + metrics + thresholds.
 2. DeepEval, Ragas and promptfoo evaluate; LangSmith and Langfuse trace and monitor.
 3. Configure and calibrate the judge model the tools use.
 4. Gate releases on overall, per-category and critical-case results.
 5. No prompt or model change ships without passing the evals.
+6. Evaluate AI apps end to end through their API and UI, with layered scoring, not one score.

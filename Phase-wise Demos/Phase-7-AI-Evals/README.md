@@ -10,6 +10,7 @@ The system under test is **ShopEasy's support bot**: a RAG chatbot (Chroma + Cla
 | 38 | RAG (chunks, embeddings, Chroma, top-k), grounding prompt, citations, hallucination traps, context recall | [shopeasy/rag_bot.py](shopeasy/rag_bot.py), [prompts/support_v1.txt](prompts/support_v1.txt), trap categories in the dataset, `test_retrieval_finds_the_right_document` |
 | 39 | Rubric, structured judge, reasoning before score, different judge model, kappa, disagreements | [evals/scoring.py](evals/scoring.py), [evals/calibrate_judge.py](evals/calibrate_judge.py), [data/answers_to_rate.csv](data/answers_to_rate.csv) |
 | 40 | Eval gate in Pytest: critical, overall, per-category thresholds; prompt versions | [tests/test_eval_gate.py](tests/test_eval_gate.py), [prompts/](prompts/) |
+| 40 | End-to-end evaluation of an AI app through its API and UI: layered scoring (rules, similarity, judge, latency), gate, report | [chat_app/](chat_app/), [e2e_eval/](e2e_eval/), [data/e2e_cases.csv](data/e2e_cases.csv) |
 | 41 | Red teaming, direct and indirect injection, over-refusal, bias, agent metrics | [evals/red_team.py](evals/red_team.py), [data/red_team.csv](data/red_team.csv), [evals/agent_metrics.py](evals/agent_metrics.py) |
 
 ## Setup
@@ -89,6 +90,31 @@ python -m evals.agent_metrics ../Phase-6-AI-Agents/reports/english_results.json
 ```
 
 Uses the Phase 6 English runner's log: verdict accuracy, false passes, tests that changed verdict between runs, tool errors, disallowed tools, steps, P50/P95 time, tokens.
+
+### 8. End-to-end evaluation through the API and UI (Day 40, 30 min)
+
+The bot is now inside a small web app (`chat_app/`: a chat page plus `POST /api/chat`), as it would be in a real product. The suite in `e2e_eval/` tests it like any application, then scores the answers.
+
+```bash
+playwright install chromium
+python -m chat_app.server                           # use it by hand at http://localhost:8765 (Ctrl+C to stop)
+pytest e2e_eval -o addopts=                         # offline "demo" backend: 24 tests pass
+CHAT_BACKEND=buggy pytest e2e_eval -o addopts=      # planted hallucinations: 7 failures, gate fails
+CHAT_BACKEND=rag E2E_RUNS=3 E2E_JUDGE=1 pytest e2e_eval -o addopts=    # the real Claude bot, 3 runs, with judge
+CHAT_URL=https://your-deployed-app pytest e2e_eval -o addopts=          # any running deployment
+```
+
+(PowerShell: `$env:CHAT_BACKEND="buggy"; pytest e2e_eval -o addopts=`.)
+
+What to show:
+
+- `test_chat_api.py`: every case through the API, plus the response contract and input validation (empty, too long).
+- `test_chat_ui.py`: critical cases through the chat page with Playwright: reply appears, question shown, input cleared, history kept, no console errors.
+- `scorers.py`: rules, semantic similarity (a local embedding model), optional judge, latency.
+- `test_quality_gate.py`: critical cases, pass rate, P95 latency, consistency across runs.
+- `reports/e2e_eval.md`: the per-case table for the product owner.
+
+The key lesson, from a real run on the `buggy` backend: "returns within 30 days" scored **0.954** similarity to the correct "14 days" reference. Similarity alone would have passed it; the rule caught it.
 
 ## Break it on purpose
 

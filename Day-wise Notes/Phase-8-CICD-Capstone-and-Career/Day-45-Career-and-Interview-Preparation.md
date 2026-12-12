@@ -81,6 +81,8 @@ Use real numbers from your capstone and labs. Never claim what you cannot explai
 | AI testing | LLM basics, hallucinations, evals, agents | Phase 7 quizzes and interview questions |
 | Managerial / HR | Teamwork, conflict, ownership | STAR stories |
 
+**Aiming at a product company?** Their loops go deeper on four rounds: data-structures coding, system-scale test design, CS fundamentals and behavioural. The [Interview-Prep](../../Interview-Prep/README.md) track covers them with an 8-week plan: [41 coding problems with tests](../../Interview-Prep/coding/README.md), [12 test-design rounds](../../Interview-Prep/test-design/README.md), [CS fundamentals with SQL practice](../../Interview-Prep/cs-fundamentals/README.md) and [behavioural answers](../../Interview-Prep/behavioural/README.md).
+
 **Your 2-minute introduction:** who you are, your experience, the skills relevant to this role, your best project with one result, and why this role.
 
 ## 5. Question bank
@@ -225,6 +227,7 @@ Revise with: every day's quiz, the interview questions in each day's notes, and 
 
 ## 9. Next steps after the course
 
+- Preparing for product companies: follow the 8-week plan in [Interview-Prep](../../Interview-Prep/README.md), one coding problem a day.
 - Keep building: one small project a month (a new eval, an MCP server, an API suite for a public API).
 - Contribute to open source testing tools or write about what you learn.
 - Optional certifications: ISTQB Foundation (testing fundamentals), and vendor or AI testing certifications relevant to your target companies.

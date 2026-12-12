@@ -690,6 +690,27 @@ add("d36b-return-control", flow(
     ], vertical=False),
     f"{P6}/Day-36-Amazon-Bedrock-and-Bedrock-Agents.md", "### Invoking, RETURN_CONTROL and traces (`bedrock/agent_invoke.py`)", "Return control loop")
 
+add("d33-playwright-agents", flow(
+    "Playwright Test Agents: story to suite", [
+        ("📖", "User story", "+ seed test (logged in)"),
+        ("🗺️", "Planner", "explores the app, writes specs/plan.md"),
+        ("🧑‍🔬", "You review", "criteria covered? invented rules?"),
+        ("🛠️", "Generator", "runs steps live, writes .spec.ts"),
+        ("🩹", "Healer", "fixes failing tests; you check every change"),
+    ], "AI is used once; the tests then run in CI as normal, fast Playwright tests"),
+    f"{P6}/Day-33-Browser-Agents-and-Plain-English-Tests.md", "## 4. Playwright Test Agents: from story to suite", "Playwright Test Agents flow")
+
+
+add("d31-tool-development", flow(
+    "One tool definition, every platform", [
+        ("📜", "Input model", "pydantic: types, enums, limits"),
+        ("📝", "Description", "when to use it, what it returns"),
+        ("⚙️", "run_tool()", "validate, run, bound output, never raise"),
+        ("🔌", "Adapters", "Claude, MCP, Bedrock, LangChain"),
+        ("🧪", "Tests + eval", "contract, safety, right tool chosen?"),
+    ], "Write the contract once; generate every schema from it so they cannot drift"),
+    f"{P6}/Day-31-Agent-Fundamentals.md", "## 5. Tool development: tools an agent can trust", "One tool definition, every platform")
+
 
 def main():
     placed, missing = 0, []

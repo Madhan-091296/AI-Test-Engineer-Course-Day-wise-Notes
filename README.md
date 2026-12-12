@@ -11,6 +11,7 @@ Everything is real and runnable: day-wise notes with diagrams, a working demo pr
 | [Day-wise Notes](Day-wise%20Notes/) | The syllabus and 45 days of notes: concepts with colourful diagrams, step-by-step labs with code, assignments, quizzes with answers and interview questions | [Syllabus](Day-wise%20Notes/README.md) |
 | [Phase-wise Demos](Phase-wise%20Demos/) | One runnable demo project per phase, with a live demo script, "break it on purpose" exercises and student tasks | [Demos overview](Phase-wise%20Demos/README.md) |
 | [AI-QA-Copilot-Project](AI-QA-Copilot-Project/) | A complete AI application for QA teams (RAG, test generation, agents, MCP, evals, web UI, CI), with a 13-module learning path | [Project README](AI-QA-Copilot-Project/README.md) |
+| [Interview-Prep](Interview-Prep/) | Product-company interview track: 41 coding problems with tests, 12 system-scale test-design rounds, CS fundamentals with SQL practice, behavioural answers, an 8-week plan | [Interview prep](Interview-Prep/README.md) |
 
 ## Course at a glance
 
@@ -31,7 +32,7 @@ Each day takes 2 to 3 hours: concepts, a hands-on lab, then recap and assignment
 
 ![AI QA Copilot architecture](AI-QA-Copilot-Project/docs/architecture.svg)
 
-The [AI QA Copilot](AI-QA-Copilot-Project/README.md) helps a QA team test the Sauce Demo store. It answers questions from product documents with citations, analyses requirements, generates test cases and Playwright code that is checked and run for real, runs plain-English tests with a browser agent, drafts bug reports and finds duplicates, and is exposed over MCP and a web UI. Quality is protected by unit tests with a fake model, offline tests of the real components, and an eval gate with LLM judges and red-team cases. It runs on the Claude API or Amazon Bedrock with one setting.
+The [AI QA Copilot](AI-QA-Copilot-Project/README.md) helps a QA team test the Sauce Demo store. It answers questions from product documents with citations, analyses requirements, explores any web application to record its real elements, generates test cases and Playwright code that is checked and run for real, runs plain-English tests with a browser agent, drafts bug reports and finds duplicates, and is exposed over MCP and a web UI. Quality is protected by unit tests with a fake model, offline tests of the real components, and an eval gate with LLM judges and red-team cases. It runs on the Claude API or Amazon Bedrock with one setting.
 
 ## Tools covered
 
@@ -40,8 +41,8 @@ The [AI QA Copilot](AI-QA-Copilot-Project/README.md) helps a QA team test the Sa
 | AI assistants and models | Claude, ChatGPT, Gemini, GitHub Copilot, Claude API, Amazon Bedrock |
 | Test management | Jira, TestRail, Zephyr, Xray |
 | Automation | Python, Selenium, Playwright, Pytest, Postman and Newman, Requests, Locust, JMeter, Appium, axe-core |
-| AI engineering | Streamlit, MCP and MCP Inspector, Playwright MCP, LangChain, LangGraph, Bedrock Agents, Chroma |
-| AI evaluation | DeepEval, Ragas, promptfoo, LangSmith, Langfuse, LLM judges |
+| AI engineering | Streamlit, MCP and MCP Inspector, Playwright MCP, Playwright Test Agents, LangChain, LangGraph, Bedrock Agents, Chroma |
+| AI evaluation | DeepEval, Ragas, promptfoo, LangSmith, Langfuse, LLM judges, end-to-end API and UI evals |
 | Delivery | Git, GitHub Actions, Jenkins, Docker |
 
 ## How to use this repository
@@ -87,8 +88,20 @@ These are public demo sites: keep load tests tiny and test only what you are all
 ## Verification status
 
 - The Selenium, Playwright, API, visual and accessibility suites pass against the live demo sites.
-- Every offline suite passes: the AI agents, MCP, LangChain/LangGraph, Bedrock request validation, AI evals and the copilot project.
+- Every offline suite passes: the AI agents and tool development, MCP, LangChain/LangGraph, Bedrock request validation, AI evals (including the end-to-end API and UI evaluation of the chat app), the copilot project and the interview-prep code.
 - Features that call the Claude API or AWS live are covered by tests with stand-ins for the model and AWS, and need one run with your own access before teaching.
+
+### Before teaching: live checks still to run
+
+These need your own Claude access (`ant auth login` or `ANTHROPIC_API_KEY`). Tick them off once they have run.
+
+- [ ] Tool development agent, from `Phase-wise Demos/Phase-6-AI-Agents`:
+  `python -m tool_dev.demo_agent`
+- [ ] Tool-selection eval, from the same folder (target: 90% or more):
+  `python -m tool_dev.eval_tool_selection`
+- [ ] End-to-end eval against the real bot with the judge, from `Phase-wise Demos/Phase-7-AI-Evals`:
+  `CHAT_BACKEND=rag E2E_JUDGE=1 pytest e2e_eval -o addopts=`
+  (PowerShell: `$env:CHAT_BACKEND="rag"; $env:E2E_JUDGE="1"; pytest e2e_eval -o addopts=`)
 
 ## Repository structure
 
@@ -96,5 +109,6 @@ These are public demo sites: keep load tests tiny and test only what you are all
 .
 ├── Day-wise Notes/                 syllabus (README) + 45 day files in 8 phase folders + images/
 ├── Phase-wise Demos/               8 phase demo projects, each with README, code, tests and requirements
-└── AI-QA-Copilot-Project/          AI application: copilot/, app/, evals/, tests/, knowledge/, docs/, CI workflow
+├── AI-QA-Copilot-Project/          AI application: copilot/, app/, evals/, tests/, knowledge/, docs/, CI workflow
+└── Interview-Prep/                 coding/, test-design/, cs-fundamentals/, behavioural/
 ```

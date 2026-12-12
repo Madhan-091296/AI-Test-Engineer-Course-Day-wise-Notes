@@ -2,7 +2,7 @@
 
 Each module: **concepts → read the code → run it → hands-on tasks → checkpoint**. Do them in order; each builds on the previous one. Modules 1 to 3 and 6 to 9 have free parts (no API key). Estimated total: 25 to 35 hours.
 
-Before you start: complete the Quick start in the [README](../README.md) and make sure `pytest` shows 44 passed.
+Before you start: complete the Quick start in the [README](../README.md) and make sure `pytest` shows 51 passed.
 
 ---
 
@@ -75,11 +75,13 @@ python -m copilot.cli ask "Do you offer gift wrapping?"
 
 **Concepts:** grounded generation, exports, generating code, static checks before running AI code, running in a separate process with a timeout, keeping only verified output.
 
-**Read:** `copilot/testgen.py`, `copilot/prompts/test_generation.md`, `copilot/prompts/playwright_codegen.md`, `tests/unit/test_features.py` (code check tests), `tests/offline/test_components.py` (real runs).
+**Read:** `copilot/testgen.py`, `copilot/app_profile.py`, `copilot/explore.py`, `data/app_profiles/saucedemo.json`, `copilot/prompts/test_generation.md`, `copilot/prompts/playwright_codegen.md` (version 2 uses the app's live element map), `tests/unit/test_features.py` (code check tests), `tests/offline/test_components.py` (real runs).
 
 **Run:**
 ```bash
+python -m copilot.cli explore                         # record the live element map (free, no AI)
 pytest tests/unit/test_features.py -k "generated_code" -v
+pytest tests/unit/test_app_profiles.py tests/offline/test_explore.py -v
 python -m copilot.cli generate "REQ-07 The overview shows Item total, Tax (8%) and Total."
 streamlit run app/streamlit_app.py        # tabs 2 and 3: generate, then automate 2 cases
 ```
@@ -88,6 +90,9 @@ streamlit run app/streamlit_app.py        # tabs 2 and 3: generate, then automat
 1. Automate 3 generated cases in the UI. For each, record: rejected by checks, passed, or failed, and why.
 2. Add a static check that rejects `page.wait_for_timeout(` (a hidden sleep). Add a unit test for it.
 3. Break a generated test on purpose (change the expected text) and confirm the run fails: a test that cannot fail is useless.
+4. **Any application:** create a profile for https://demo.playwright.dev/todomvc (start from `todomvc.json`), run `explore todomvc`, set `COPILOT_APP=todomvc`, and generate and automate 3 test cases for a short story such as "users can add, complete and clear todos".
+5. Find a state the explorer misses (for example an error message that appears only after a click) and add it with `path_steps`. Why do generated tests need it?
+6. Compare with **Playwright Test Agents** (Day 33): run the planner and generator on the same story. Which produced better tests, at what cost, and which is easier to review?
 
 **Checkpoint:** at least one AI-generated test sits in `generated_tests/` and passes when you run `pytest generated_tests`.
 

@@ -9,7 +9,8 @@ The copilot helps a QA team test the Sauce Demo store (https://www.saucedemo.com
 | Ask the docs | Answers questions from requirements, policies and QA process, with citations; says "I don't know" otherwise | RAG, embeddings, Chroma, grounding, citation checks |
 | Analyse requirement | Finds ambiguities, missing scenarios and blocking questions | Prompt engineering, structured output |
 | Generate test cases | Writes test cases from a requirement + retrieved rules; exports Excel and Gherkin | Structured output, RAG |
-| Automate | Writes Playwright code, checks it for unsafe or useless code, runs it for real, keeps only passing tests | Code generation, sandboxing, verification loop |
+| Explore any app | Opens the live application, logs in and records the real elements on each page (and hidden states such as error messages) into an app profile | Browser automation, no AI |
+| Automate | Writes Playwright code from a test case using the app profile's real locators, checks it for unsafe or useless code, runs it for real, keeps only passing tests | Code generation, sandboxing, verification loop |
 | Plain-English agent | Executes English test steps in a real browser and gives a verdict | Agents, tool calling, guardrails, stop conditions |
 | Bug triage | Drafts bug reports from failure logs (personal data masked) and finds duplicate bugs | Structured output, PII masking, semantic search |
 | Pipeline | Requirement → questions → test cases → human picks → automation → bug drafts | Multi-step orchestration, human in the loop |
@@ -42,7 +43,8 @@ python -m venv .venv
 pip install -r requirements.txt
 playwright install chromium
 
-pytest                                  # 44 tests, free: unit (fake model) + offline (real components)
+pytest                                  # 51 tests, free: unit (fake model) + offline (real components)
+python -m copilot.cli explore           # record Sauce Demo's live element map (free, no AI)
 python -m copilot.cli index             # build the knowledge index
 python -m copilot.cli search "postal code missing"
 python -m copilot.cli duplicates "Finish button not working for error_user"
@@ -60,6 +62,8 @@ python -m copilot.frameworks.langgraph_pipeline "REQ-06 Checkout requires first 
 mcp dev copilot/mcp_server.py           # test the MCP tools in the MCP Inspector
 ```
 
+To automate **another application**: copy `data/app_profiles/todomvc.json`, set its `base_url`, `allowed_hosts`, `login_steps` and the pages to visit, run `python -m copilot.cli explore <name>`, then set `COPILOT_APP=<name>`. Test generation and the agent then use that app's real locators and allowed hosts.
+
 To run every feature on **Amazon Bedrock** instead of the Claude API: enable model access in the Bedrock console, configure AWS credentials, then set `COPILOT_PROVIDER=bedrock` and `AWS_REGION` (see `.env.example`). No feature code changes.
 
 **Learn it step by step:** follow [docs/learning-path.md](docs/learning-path.md): 13 modules, each with concepts, files to read, commands, hands-on tasks and a checkpoint.
@@ -74,6 +78,7 @@ To run every feature on **Amazon Bedrock** instead of the Claude API: enable mod
 | `copilot/schemas.py` | Pydantic models for every structured output |
 | `copilot/guardrails.py` | PII masking, injection signals, size limits, citation validation |
 | `copilot/rag/` | Chunking, Chroma index, retrieval, grounded Q&A |
+| `copilot/app_profile.py`, `copilot/explore.py`, `data/app_profiles/` | Application profiles and the explorer: point the copilot at any web app |
 | `copilot/analysis.py`, `testgen.py`, `triage.py` | Requirement analysis, test generation + code checks + runs, bug triage |
 | `copilot/agents/` | Browser tools and the plain-English test agent |
 | `copilot/pipeline.py` | Orchestration with human approvals (plain Python) |

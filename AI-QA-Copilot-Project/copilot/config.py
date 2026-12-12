@@ -23,7 +23,21 @@ PRICES = {
     "claude-haiku-5-5": (0.10, 0.50),
 }
 
-ALLOWED_HOSTS = {"www.saucedemo.com"}   # where agents and generated tests may go
+# The application under test is described by a profile in data/app_profiles/<COPILOT_APP>.json
+# (base URL, allowed hosts, login steps, pages to explore). Switch apps with one setting.
+APP = os.getenv("COPILOT_APP", "saucedemo")
+APP_PROFILES_DIR = ROOT / "data" / "app_profiles"
+
+
+def _allowed_hosts() -> set[str]:
+    import json
+    profile = APP_PROFILES_DIR / f"{APP}.json"
+    if profile.exists():
+        return set(json.loads(profile.read_text(encoding="utf-8"))["allowed_hosts"])
+    return {"www.saucedemo.com"}
+
+
+ALLOWED_HOSTS = _allowed_hosts()        # where agents and generated tests may go
 MAX_INPUT_CHARS = 20_000                # input guardrail: bounded cost
 RETRIEVAL_K = 4
 

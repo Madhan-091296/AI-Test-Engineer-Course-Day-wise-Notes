@@ -9,6 +9,7 @@ Five working AI tools for testers, all on the same Sauce Demo app and the Phase 
 | MCP server that runs your test suite | 32 | `mcp dev mcp_server/test_runner_server.py` |
 | Plain-English test runner + self-healing locator | 33 | `python -m agents.english_runner`, `python -m agents.healing` |
 | Planner → approval → executor → reporter pipeline | 34 | `python -m pipeline.regression_pipeline` |
+| Playwright Test Agents: user story → plan → tests → healing (TypeScript) | 33 | see [playwright-test-agents/](playwright-test-agents/README.md) |
 | LangChain building blocks and a LangGraph workflow with human approval | 35 | `python -m frameworks.langchain_basics`, `python -m frameworks.langgraph_pipeline` |
 | Amazon Bedrock: Converse API, Anthropic SDK on Bedrock, a Bedrock Agent | 36 | `python -m bedrock.converse_basics`, `python -m bedrock.agent_setup` |
 | Offline tests: guardrails, frameworks (fake models), Bedrock requests (AWS API models) | 31-36 | `pytest` |
@@ -26,6 +27,8 @@ Five working AI tools for testers, all on the same Sauce Demo app and the Phase 
 | Self-healing with verification and a review log | [agents/healing.py](agents/healing.py) |
 | Multi-agent pipeline, human approval, output guardrail, cost per agent | [pipeline/regression_pipeline.py](pipeline/regression_pipeline.py) |
 | Testing your own AI tools | [tests/test_guardrails.py](tests/test_guardrails.py) |
+| Tool development: one contract (pydantic) → Claude, MCP, LangChain and Bedrock schemas; validation, bounded output, preview + idempotent actions | [tool_dev/qa_tools.py](tool_dev/qa_tools.py), [tool_dev/adapters.py](tool_dev/adapters.py) |
+| Human approval gate in host code; tool tests in six layers; tool-selection eval | [tool_dev/demo_agent.py](tool_dev/demo_agent.py), [tests/test_tool_dev.py](tests/test_tool_dev.py), [tool_dev/eval_tool_selection.py](tool_dev/eval_tool_selection.py) |
 
 ## Setup
 
@@ -141,6 +144,30 @@ python -m bedrock.cleanup                                   # always delete demo
 
 Watch the `[local action]` lines: Bedrock pauses the agent (RETURN_CONTROL), your laptop runs the function, and the result goes back in `sessionState`. Switch the executor to a Lambda function with `bedrock/qa_actions.lambda_handler` for the cloud version.
 
+### 10. Playwright Test Agents: story to self-healing suite (Day 33, 40 min)
+
+```bash
+cd playwright-test-agents
+npm install && npx playwright install chromium
+npx playwright test                              # 6 example tests pass on the live site
+npx playwright init-agents --loop=claude         # or vscode, copilot, codex, opencode
+```
+
+Follow [playwright-test-agents/README.md](playwright-test-agents/README.md): planner from `stories/US-12-checkout.md`, review the plan, generator, review the tests, then the healer on both `healer-practice/` files. The second one is a real product bug (`problem_user`); the lesson is to catch a healer that "fixes" it by changing the expected result.
+
+### 11. Tool development: tools an agent can trust (Day 31, 30 min)
+
+Two tools over a test run (`tool_dev/data/test_results.json`): `search_test_results` (read-only) and `create_bug_draft` (preview first, then confirm; idempotent). Each is defined once and exposed everywhere.
+
+```bash
+pytest tests/test_tool_dev.py -o addopts=          # 33 offline tests: contract, behaviour, safety, robustness, adapters, description lint
+mcp dev tool_dev/adapters.py                       # call the tools in the Inspector; try limit=500 and test_id=TC-001
+python -m tool_dev.demo_agent "Which checkout tests failed? Draft a bug for the most serious one."
+python -m tool_dev.eval_tool_selection              # does Claude pick the right tool? (about 10 short calls)
+```
+
+What to show: the same pydantic model becomes the Claude `input_schema`, the MCP schema (with `readOnlyHint`), the LangChain `args_schema` and the Bedrock `functionSchema`; a bad call comes back with the field named, never a traceback; the agent asks for confirmation, and **your code** asks the human again before anything is created.
+
 ## Break it on purpose
 
 | Break | Expected |
@@ -149,6 +176,9 @@ Watch the `[local action]` lines: Bedrock pauses the agent (RETURN_CONTROL), you
 | Make `final_status` return "pass" when there is no verdict | `test_no_verdict_is_never_a_pass` fails: this is how false passes slip into reports |
 | Remove `keep_real_tests` from the planner | the injected `test_admin` id would reach pytest |
 | Unset your API key and run the app | Clean error message, not a crash |
+| Delete the passed/skipped check in `create_bug_draft` | Three tool tests fail, including the MCP refusal test |
+| Set `MAX_ERROR_CHARS = 5000` in `tool_dev/qa_tools.py` | `test_long_error_text_is_trimmed` fails |
+| Shorten a tool description to "Searches results." | The description lint fails; the tool-selection eval may drop |
 
 ## Student exercises (make it your own)
 

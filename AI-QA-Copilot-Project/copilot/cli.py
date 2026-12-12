@@ -1,5 +1,6 @@
 """Command line for every feature.  python -m copilot.cli <command> ...
 
+  explore [app]                 capture the live element map of an app profile (free, no AI)
   index                         build the knowledge index (free)
   search "query"                vector search only (free)
   ask "question"                grounded answer with citations
@@ -43,7 +44,13 @@ def main():
     out = config.ROOT / "reports"
     out.mkdir(exist_ok=True)
 
-    if a.command == "index":
+    if a.command == "explore":
+        from copilot.explore import explore
+        profile = explore(a.text or None)
+        for page_path, elements in profile["pages"].items():
+            print(f"{page_path}: {len(elements)} elements")
+        print(f"Saved the element map in data/app_profiles/{profile['name']}.json")
+    elif a.command == "index":
         print(f"Indexed {build_index()} chunks")
     elif a.command == "search":
         for c in retrieve(a.text):

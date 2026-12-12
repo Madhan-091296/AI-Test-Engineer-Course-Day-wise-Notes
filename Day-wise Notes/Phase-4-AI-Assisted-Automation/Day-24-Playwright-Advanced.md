@@ -203,6 +203,8 @@ pytest -n auto       # one worker per CPU core
 
 Each test already has its own context, so Playwright tests parallelise well, as long as they do not share data (for example, the same account changing the same order).
 
+**Coming in Day 33:** Playwright also ships AI agents (planner, generator and healer) that turn a user story into a test plan, generate tests from it and repair failing tests. You will use them once you have learned how AI agents and MCP work (Days 31 and 32).
+
 ## 7. Hands-on lab (90 min)
 
 ### Part A: Mocking (25 min)

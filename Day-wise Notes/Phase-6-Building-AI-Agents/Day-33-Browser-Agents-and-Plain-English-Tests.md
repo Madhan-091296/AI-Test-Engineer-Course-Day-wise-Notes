@@ -8,8 +8,8 @@ What if test cases written in plain English could run by themselves? Today you b
 
 | Block | Time | What happens |
 | --- | --- | --- |
-| Concepts | 45 min | Plain-English testing, browser agents, self-healing locators, reliability, determinism and cost |
-| Hands-on lab | 90 min | Run 5 English test cases end to end; add self-healing; measure reliability |
+| Concepts | 60 min | Plain-English testing, browser agents, self-healing locators, reliability; Playwright Test Agents (planner, generator, healer) |
+| Hands-on lab | 105 min | Run English test cases end to end; add self-healing; go from a user story to a reviewed E2E suite with Playwright Test Agents |
 | Recap and assignment | 15 min | Quiz review, assignment brief |
 
 **Learning objectives.** After today you can:
@@ -19,6 +19,7 @@ What if test cases written in plain English could run by themselves? Today you b
 3. Implement a self-healing locator with an LLM fallback, and keep it safe.
 4. Measure pass rate consistency, run time and cost of agent tests.
 5. Decide where agent tests belong in a test strategy.
+6. Use Playwright's planner, generator and healer agents to turn a user story into a reviewed, self-healing end-to-end suite, without letting the healer hide product bugs.
 
 **Before you start.** Days 31 and 32 done.
 
@@ -74,9 +75,79 @@ Scripted tests break when a locator changes (`#login-button` becomes `#btn-login
 
 Danger: a heal can silently click the *wrong* element and turn a real bug into a pass. That is why heals are logged, reviewed, and should fail the build in strict pipelines (heal, then report "passed with heal" as a warning, not a clean pass).
 
-## 4. Hands-on lab (90 min)
+## 4. Playwright Test Agents: from story to suite
 
-### Part A: The plain-English runner (`english_runner.py`)
+![Playwright Test Agents flow](../images/d33-playwright-agents.svg)
+
+Playwright (version 1.56 and later) ships three ready-made AI agents for **Playwright Test** (the TypeScript/JavaScript test runner). They run inside an AI coding tool (Claude Code, VS Code with GitHub Copilot, Codex, OpenCode) and use Playwright's own MCP server for browser and test tools.
+
+| Agent | Input | What it does | Output |
+| --- | --- | --- | --- |
+| **Planner** | A story or goal + a seed test | Explores the live app in a browser; designs happy-path, negative and edge scenarios | A Markdown test plan in `specs/` |
+| **Generator** | A plan scenario | Performs each step live, verifies locators and assertions, then writes the test | One `.spec.ts` per scenario, a comment per step |
+| **Healer** | Failing tests | Runs and debugs them (page snapshot, console, network), edits the test, re-runs until it passes | Fixed tests, or `test.fixme()` with an explanation |
+
+Set-up in a Playwright Test project:
+
+```bash
+npx playwright init-agents --loop=claude     # or vscode, copilot, codex, opencode
+```
+
+This creates the three agent definitions (for Claude Code: `.claude/agents/playwright-test-planner.md`, `...-generator.md`, `...-healer.md`), a `seed.spec.ts` (the starting state, for example a logged-in page) and an `.mcp.json` that connects your AI tool to `npx playwright run-test-mcp-server`.
+
+The plan format the planner saves looks like this:
+
+```markdown
+## 2. Required fields
+**Seed:** `tests/seed.spec.ts`
+
+### 2.1 Postal code is required
+**Steps:**
+1. Add "Sauce Labs Backpack" to the cart, open the cart, click "Checkout"
+2. Fill First Name "Asha" and Last Name "Rao", leave Zip/Postal Code empty
+3. Click "Continue"
+**Expected:**
+- The error "Error: Postal Code is required" is shown
+```
+
+And the generator writes tests like this, one per scenario:
+
+```ts
+// spec: specs/checkout-plan.md
+// seed: tests/seed.spec.ts
+test.describe('Required fields', () => {
+  test('Postal code is required', async ({ page }) => {
+    // 1. Add "Sauce Labs Backpack" to the cart, open the cart, click "Checkout"
+    await page.getByTestId('add-to-cart-sauce-labs-backpack').click();
+    ...
+    await expect(page.getByTestId('error')).toHaveText('Error: Postal Code is required');
+  });
+});
+```
+
+### Your job: review at every step
+
+| Step | Review |
+| --- | --- |
+| After the planner | Every acceptance criterion covered? Invented rules (payment, coupons)? Independent scenarios? Specific expected results? |
+| After the generator | Tests run? Each one fails when you break its expected value? Meaningful assertions? Good locators (`getByRole`, `getByTestId`)? Repeated steps moved to helpers? |
+| After the healer | Read the diff. A changed locator is usually fine; a changed **expected result or test data** needs a human decision: test bug or product bug? |
+
+**The healer trap.** The healer's own instructions tell it to do "the most reasonable thing possible to pass the test". If a test fails because the product is broken, a "fix" that edits the expected value turns a real bug into a green test. The only acceptable outcome for a real bug is `test.fixme()` with a comment, plus a bug report. The demo's `real-product-bug.spec.ts` shows this with `problem_user`.
+
+### Playwright Test Agents vs the English runner
+
+| | English runner (sections 1-3) | Playwright Test Agents |
+| --- | --- | --- |
+| When AI is used | On **every** test run | **Once**, to plan, generate and heal |
+| What runs in CI | The agent (slow, costs tokens, varies between runs) | Ordinary Playwright tests (fast, free, deterministic) |
+| Best for | Exploratory checks, very changeable UIs | Building and maintaining a regression suite |
+
+Both work on any web application, including AI applications: a chatbot's web page is just another page to plan, generate and heal tests for.
+
+## 5. Hands-on lab (105 min)
+
+### Part A: The plain-English runner (`english_runner.py`) (30 min)
 
 This reuses the Day 31 tool ideas and adds an assertion tool and a verdict tool.
 
@@ -233,7 +304,7 @@ if __name__ == "__main__":
 
 The last test must **fail**. If the agent passes it, you have found a false pass.
 
-### Part B: Self-healing locator (25 min)
+### Part B: Self-healing locator (20 min)
 
 ```python
 # healing.py
@@ -282,7 +353,16 @@ def healing_click(page, locator: str, description: str):
 
 Try it: in a small Playwright script, call `healing_click(page, "#btn-login", "Login button")` on the Sauce Demo login page (the real id is `login-button`). Check the healing log. Then call it with a description of an element that does not exist ("Forgot password link"). It should raise an error. If it clicks some other element instead, you have seen the danger described in section 3: note it, and discuss what extra check would prevent it (for example, comparing the healed element's label with the description).
 
-### Part C: Reliability, determinism and cost (25 min)
+### Part C: Playwright Test Agents, story to suite (40 min)
+
+Use the demo project [`playwright-test-agents/`](../../Phase-wise%20Demos/Phase-6-AI-Agents/playwright-test-agents/README.md):
+
+1. `npm install`, `npx playwright test` (6 example tests pass), then `npx playwright init-agents --loop=claude` (or your tool).
+2. Give the planner `stories/US-12-checkout.md`; compare its plan with `specs/checkout-plan.md` and review it with the table in section 4.
+3. Generate tests for two scenarios; run them and break each one on purpose.
+4. Copy both files from `healer-practice/` into `tests/checkout/` and run the healer. Accept the locator fix; for `real-product-bug.spec.ts`, check whether the healer tried to hide the bug.
+
+### Part D: Reliability, determinism and cost (15 min)
 
 Run the 5 English tests 3 times. Fill in:
 
@@ -291,13 +371,14 @@ Run the 5 English tests 3 times. Fill in:
 
 Compare with your Playwright suite for the same 5 checks: time per test, cost, and consistency. Discuss: where would you use plain-English agent tests, and where never?
 
-## 5. Assignment (due before Day 34)
+## 6. Assignment (due before Day 34)
 
 1. Add 5 more English tests, including 2 that should fail. Report any false passes or false fails over 3 runs.
 2. Add a "passed with heal" status to the runner: if any heal happened during a test, the report must show it.
 3. Write a one-page recommendation for your team: should plain-English agent tests be used, for what, with what guardrails?
+4. Write a new user story (sorting or the cart), run planner and generator, and submit the reviewed plan, the tests, and a list of what you changed in the agents' output and why.
 
-## 6. Quiz
+## 7. Quiz
 
 <details><summary>1. Why must "no verdict" be reported as error, not pass?</summary>
 
@@ -329,7 +410,19 @@ Every step needs an LLM call with page context, which takes seconds and tokens; 
 
 </details>
 
-## 7. Interview questions with model answers
+<details><summary>6. What do Playwright's planner, generator and healer agents do?</summary>
+
+The planner explores the app and writes a Markdown test plan; the generator turns plan scenarios into Playwright tests, verifying steps live; the healer runs failing tests, debugs them and edits them until they pass or marks them `test.fixme()`.
+
+</details>
+
+<details><summary>7. The healer changed a test's expected text and it now passes. What do you check?</summary>
+
+Whether the app's behaviour is correct. If the old expected text was right, the healer has hidden a product bug: revert, mark the test `test.fixme()` with a comment, and report the bug.
+
+</details>
+
+## 8. Interview questions with model answers
 
 <details><summary>1. What do you think of AI tools that run tests from plain English?</summary>
 
@@ -349,10 +442,17 @@ Run it on a known app with known bugs and deliberately wrong expectations; measu
 
 </details>
 
-## 8. Recap
+<details><summary>4. How would you use AI to build an E2E suite from user stories?</summary>
+
+With Playwright Test Agents: a seed test for the starting state, the planner to turn the story into a plan that I review against the acceptance criteria, the generator to create tests that I review, run and break on purpose, and the healer to repair tests after UI changes, with every change to expected results checked by a person. The generated tests run in CI as normal Playwright tests, with no AI cost per run.
+
+</details>
+
+## 9. Recap
 
 1. Browser agents turn English steps into actions and verdicts.
 2. Ground verdicts in real checks; no verdict means error.
 3. Self-healing repairs locators, but every heal needs verification and review.
 4. Measure agent tests: consistency, false passes, time and cost.
 5. Agents complement scripted suites; they do not replace them.
+6. Playwright Test Agents plan, generate and heal tests from a story; review each step and never let the healer hide a bug.

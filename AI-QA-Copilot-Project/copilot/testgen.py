@@ -7,7 +7,7 @@ import sys
 from dataclasses import dataclass
 from io import BytesIO
 
-from copilot import config, guardrails
+from copilot import app_profile, config, guardrails
 from copilot.llm import LLM
 from copilot.rag.index import format_context, retrieve
 from copilot.schemas import GeneratedTest, TestCase, TestSuite
@@ -82,6 +82,8 @@ def check_generated_code(code: str) -> CodeCheck:
                 problems.append(f"Forbidden call: {name}()")
             if name == "sleep":
                 problems.append("time.sleep is not allowed: use expect()")
+            if name == "wait_for_timeout":
+                problems.append("wait_for_timeout is a hidden sleep: use expect()")
         elif isinstance(node, ast.Try):
             problems.append("try/except is not allowed: it can hide failures")
     tests = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name.startswith("test_")]
@@ -99,7 +101,14 @@ def generate_playwright_test(case: TestCase, llm: LLM) -> GeneratedTest | None:
     user = (f"Manual test case {case.id}: {case.title}\nPreconditions: {case.preconditions}\n"
             f"Steps:\n" + "\n".join(f"{i}. {s}" for i, s in enumerate(case.steps, 1)) +
             f"\nExpected result: {case.expected_result}")
-    return llm.structured("generate_playwright", "playwright_codegen", user, GeneratedTest)
+    return llm.structured("generate_playwright", "playwright_codegen", user, GeneratedTest, **codegen_values())
+
+
+def codegen_values(profile: dict | None = None) -> dict:
+    """Prompt values from the app profile: base URL, login steps and the live element map (Module 4)."""
+    profile = profile or app_profile.load_profile()
+    return {"base_url": profile["base_url"], "login_steps": app_profile.steps_as_code(profile.get("login_steps", [])),
+            "app_map": app_profile.app_map_text(profile)}
 
 
 @dataclass
