@@ -8,7 +8,7 @@ Everything is real and runnable: day-wise notes with diagrams, a working demo pr
 
 | Folder | What it is | Start here |
 | --- | --- | --- |
-| [Day-wise Notes](Day-wise%20Notes/) | The syllabus and 45 days of notes: concepts with colourful diagrams, step-by-step labs with code, assignments, quizzes with answers and interview questions | [Syllabus](Day-wise%20Notes/README.md) |
+| [Day-wise Notes](Day-wise%20Notes/) | The syllabus and 45 days of notes, written so a complete beginner can follow: a real-job story each day, everyday comparisons for hard ideas, a [glossary](Day-wise%20Notes/Glossary.md), colourful diagrams, step-by-step labs with code, assignments, quizzes with answers and interview questions | [Syllabus](Day-wise%20Notes/README.md) |
 | [Phase-wise Demos](Phase-wise%20Demos/) | One runnable demo project per phase, with a live demo script, "break it on purpose" exercises and student tasks | [Demos overview](Phase-wise%20Demos/README.md) |
 | [AI-QA-Copilot-Project](AI-QA-Copilot-Project/) | A complete AI application for QA teams (RAG, test generation, agents, MCP, evals, web UI, CI), with a 13-module learning path | [Project README](AI-QA-Copilot-Project/README.md) |
 | [Interview-Prep](Interview-Prep/) | Product-company interview track: 41 coding problems with tests, 12 system-scale test-design rounds, CS fundamentals with SQL practice, behavioural answers, an 8-week plan | [Interview prep](Interview-Prep/README.md) |

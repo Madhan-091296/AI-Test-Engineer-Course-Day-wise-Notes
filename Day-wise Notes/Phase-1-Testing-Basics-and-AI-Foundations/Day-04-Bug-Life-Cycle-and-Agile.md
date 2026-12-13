@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 1: Testing Basics and AI Foundations
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 A bug you cannot explain clearly will not get fixed. Today you learn how a defect moves from "found" to "closed", how to write a bug report a developer can act on, and how testing works inside an Agile Scrum team. You will raise 5 real bugs in Jira.
@@ -22,9 +24,15 @@ A bug you cannot explain clearly will not get fixed. Today you learn how a defec
 
 **Before you start.** A free Jira account: https://www.atlassian.com/software/jira/free (create a "Scrum" project).
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** You find that the "Download statement" button on a banking site shows a blank PDF for some users. In a busy sprint, a bug report with "it doesn't work" gets ignored. A report with clear steps, the exact account type, a screenshot and "affects all premium users" gets fixed today. You will also join a daily stand-up where you have 60 seconds to say what is blocking you.
+
 ## 1. The defect life cycle
 
 ![Bug life cycle](../images/d04-bug-life-cycle.svg)
+
+> 💡 **In plain words:** a bug's life is like a parcel's tracking status: New → Assigned → Fixed → Retest → Closed (or Reopened if the fix did not work). Everybody can see where it is and who holds it.
 
 ```
 New -> Assigned -> Open -> Fixed -> Ready for retest -> Retest -> Verified -> Closed
@@ -52,6 +60,8 @@ Status names differ between companies and tools, but the flow is the same.
 ## 2. Severity vs priority
 
 ![Severity vs priority quadrant](../images/d04-severity-priority.svg)
+
+> 💡 **In plain words:** **severity** is how badly it hurts; **priority** is how soon we must fix it. A typo in the company name on the home page is low severity but high priority. A crash in a screen used once a year may be high severity but lower priority.
 
 - **Severity:** how badly the bug affects the system (technical impact). Set by the tester.
 - **Priority:** how soon it must be fixed (business urgency). Set by the product owner or lead.
@@ -90,6 +100,8 @@ Rules:
 
 ## 4. Agile and Scrum for testers
 
+> 💡 **In plain words:** Scrum is like planning a series of two-week road trips instead of one year-long journey: at each stop (the end of a sprint) you show what you built, get feedback and adjust the route.
+
 **Agile** is a way of working in short cycles with frequent feedback. **Scrum** is the most common Agile framework.
 
 ### Scrum roles
@@ -119,6 +131,8 @@ Rules:
 - **Definition of done:** the checklist for "finished", for example "code reviewed, tests written and passing, no open major bugs".
 
 ## 5. User stories and acceptance criteria
+
+> 💡 **In plain words:** a user story is a customer's wish written on a sticky note: "As a shopper, I want to save my cart, so that I can buy later." **Acceptance criteria** are the conditions under which the customer says "yes, that's what I wanted".
 
 A **user story** describes a need from the user's view:
 

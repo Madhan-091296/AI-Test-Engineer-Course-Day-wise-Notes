@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 5: API, Performance, Mobile and Visual Testing
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 Most of an application's logic sits behind APIs, and API tests are faster and more stable than UI tests. Today you learn how REST APIs work (methods, status codes, headers, authentication, JSON) and test a public API in Postman, with collections, variables and test scripts.
@@ -22,9 +24,15 @@ Most of an application's logic sits behind APIs, and API tests are faster and mo
 
 **Before you start.** Install Postman (https://www.postman.com/downloads) and create a free account.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** The mobile app, the website and the partner integrations all talk to the same backend through APIs. A bug there breaks all of them at once. API tests also run many times faster than UI tests and find bugs before a screen even exists. Most product companies expect testers to test APIs.
+
 ## 1. What an API is
 
 ![API request flow](../images/d28-api-flow.svg)
+
+> 💡 **In plain words:** an API is a restaurant waiter. The app (the customer) does not go into the kitchen (the server); it gives an order in a fixed format, and the waiter brings back the food, or says the kitchen is out of it (an error code).
 
 An **API (Application Programming Interface)** lets one program talk to another. When you click "Place order", the web page sends a request to the server's API, and the server sends a response.
 
@@ -68,6 +76,8 @@ URL parts: `https://api.example.com/v1/users/42?include=orders&page=2`
 
 ![HTTP methods](../images/d28-http-methods.svg)
 
+> 💡 **In plain words:** methods are the verbs of an order: **GET** = "show me the menu", **POST** = "place a new order", **PUT/PATCH** = "change my order", **DELETE** = "cancel my order".
+
 | Method | Purpose | Example | Body? |
 | --- | --- | --- | --- |
 | GET | Read | `GET /booking/1` | No |
@@ -82,6 +92,8 @@ URL parts: `https://api.example.com/v1/users/42?include=orders&page=2`
 
 ![Status codes](../images/d28-status-codes.svg)
 
+> 💡 **In plain words:** status codes are the waiter's short answers: **2xx** "here you go", **4xx** "you ordered wrong" (404: no such dish, 401: who are you?), **5xx** "the kitchen had a problem".
+
 | Range | Meaning | Common codes |
 | --- | --- | --- |
 | 2xx | Success | 200 OK, 201 Created, 204 No Content |
@@ -92,6 +104,8 @@ URL parts: `https://api.example.com/v1/users/42?include=orders&page=2`
 A 500 in response to bad input is always a bug: the server should return a 4xx with a clear message.
 
 ## 5. Headers and authentication
+
+> 💡 **In plain words:** headers are the notes on the envelope (language, format, who you are). An **auth token** is a wristband at an event: you show it with each request instead of logging in every time.
 
 Common headers: `Content-Type` (format of the body you send), `Accept` (format you want back), `Authorization` (credentials), `Cookie`.
 

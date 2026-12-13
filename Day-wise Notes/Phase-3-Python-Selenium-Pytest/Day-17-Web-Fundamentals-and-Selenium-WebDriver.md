@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 3: Python, Selenium and Pytest Essentials
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 Automation tools find elements on a page and act on them. Today you learn both halves in one go: how web pages are built (HTML, the DOM, CSS selectors, XPath, choosing stable locators) and how **Selenium WebDriver** uses those locators from Python to open a browser, click, type, read text and check results. By the end you will have a login script that checks its own result.
@@ -22,9 +24,15 @@ Automation tools find elements on a page and act on them. Today you learn both h
 
 **Before you start.** Days 15 and 16 done. Chrome installed. `pip install selenium`.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** The team runs the same 50 checks on the shopping site before every release: two people, one full day. You will automate them so a computer clicks, types and checks, in minutes, every night. Everything starts with telling the computer exactly which button to press, which is what locators are.
+
 ## Part A: Web fundamentals and locators
 
 ## 1. HTML and the DOM
+
+> 💡 **In plain words:** a web page is like a building. **HTML** is the list of rooms and furniture (a heading here, a button there); the **DOM** is the live floor plan the browser keeps in memory, which can change while you are looking at it.
 
 HTML describes the page structure with **elements** (tags) that have **attributes**:
 
@@ -56,6 +64,8 @@ CSS styles the page using **selectors**. Automation reuses the same selector syn
 
 ## 4. CSS selectors
 
+> 💡 **In plain words:** a locator is a postal address for one element on the page. `#login-button` is like "house number login-button"; good addresses are short, unique and do not change when the page is redecorated.
+
 | Selector | Matches | Example |
 | --- | --- | --- |
 | `#id` | Element with that id | `#login-button` |
@@ -72,6 +82,8 @@ CSS styles the page using **selectors**. Automation reuses the same selector syn
 CSS cannot select by visible text. Use XPath for that.
 
 ## 5. XPath
+
+> 💡 **In plain words:** XPath is giving directions through the building: "in the form, find the third input". It is powerful, but long directions break easily when furniture moves, so prefer short, stable addresses.
 
 | XPath | Matches |
 | --- | --- |
@@ -126,6 +138,8 @@ Always test AI's locator in DevTools (Ctrl+F): it must show "1 of 1".
 ## 8. How Selenium works
 
 ![Selenium architecture](../images/d19-selenium-architecture.svg)
+
+> 💡 **In plain words:** Selenium is a remote control for the browser. Your script presses the buttons on the remote; a driver program (the receiver) makes Chrome actually do it.
 
 ```
 Your Python test  →  Selenium library  →  W3C WebDriver protocol  →  ChromeDriver  →  Chrome

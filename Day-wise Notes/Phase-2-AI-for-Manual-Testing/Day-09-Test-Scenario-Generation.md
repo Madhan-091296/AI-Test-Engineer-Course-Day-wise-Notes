@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 2: AI for Manual Testing
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 A test scenario is a one-line answer to "what should we test?". Today you learn to write scenarios from user stories, to generate them with AI, and most importantly to review and prune AI's list so only useful, in-scope scenarios remain.
@@ -22,9 +24,15 @@ A test scenario is a one-line answer to "what should we test?". Today you learn 
 
 **Before you start.** Day 8 done.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** Sprint planning is tomorrow and you must estimate testing for a new "gift card" feature. You need the list of situations to cover (buy, redeem, partial use, expiry, refund, fraud) before you write any detailed steps. That list of scenarios is what you build today, with AI to speed up the first draft.
+
 ## 1. Scenario vs test case
 
 ![Scenario vs test case](../images/d09-scenario-vs-case.svg)
+
+> 💡 **In plain words:** a **scenario** is a chapter title ("Pay with an expired card"); a **test case** is the full recipe for that chapter: exact steps, data and expected result.
 
 | | Test scenario | Test case |
 | --- | --- | --- |
@@ -74,6 +82,8 @@ Aim for 25 to 35 scenarios. No duplicates.
 ## 4. Reviewing and pruning AI scenarios
 
 ![Pruning AI scenarios](../images/d09-prune.svg)
+
+> 💡 **In plain words:** AI gives you a big pile of ideas, like a brainstorm with an over-eager colleague. Your job is the editor's: remove duplicates and invented features, and add what the business actually cares about.
 
 AI lists usually contain four kinds of problems:
 

@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 8: CI/CD, Capstone and Career
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 Today is a full day of guided work on your capstone project, which is worth 30% of the course grade together with Day 44. You choose one of three projects, each of which brings together the whole course. The goal is a working, presentable project in a public GitHub repository: your strongest interview asset.
@@ -21,9 +23,15 @@ Today is a full day of guided work on your capstone project, which is worth 30% 
 3. Measure and present results with real numbers.
 4. Explain your design decisions and trade-offs.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** In your first months in a new job you will be asked to build something real on your own, with a deadline and a demo at the end. The capstone is your rehearsal: a real project, built with what you learnt, that you can show in interviews.
+
 ## 1. Choose one project
 
 ![Capstone options](../images/d43-capstone.svg)
+
+> 💡 **In plain words:** pick the project you can explain proudly in an interview, not the biggest one. A small project that works and is well tested beats a large one that half works.
 
 ### Option A: AI-assisted hybrid framework for a web app
 

@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 3: Python, Selenium and Pytest Essentials
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 Your scripts from Days 17 and 18 work, but they repeat setup code, stop at the first failure and give no report. Pytest fixes all three. It is the most popular Python test framework and the base of everything you build from here: UI tests, API tests and AI evals.
@@ -21,6 +23,10 @@ Your scripts from Days 17 and 18 work, but they repeat setup code, stop at the f
 5. Produce an HTML report with screenshots of failures.
 
 **Before you start.** Day 18 done. `pip install pytest pytest-html selenium`.
+
+## At work: where today's skill is used
+
+> 🏢 **At work.** You have 300 automated checks in loose scripts. Some need a logged-in user, some need a clean cart, some must run with 20 sets of data. Pytest organises all of it: shared setup in one place, data-driven tests in a single line, smoke tests run in 2 minutes, and a report your manager can open.
 
 ## 1. First tests and discovery
 
@@ -65,6 +71,8 @@ E       assert [15.99, 7.99] == [7.99, 15.99]
 
 ![Fixture lifecycle](../images/d21-fixture.svg)
 
+> 💡 **In plain words:** a fixture is the stage crew in a theatre: it sets up the stage before each scene (open the browser, log in) and clears it afterwards, so the actors (tests) only act.
+
 A fixture provides something a test needs (a browser, a logged-in user, test data) and cleans it up afterwards.
 
 ```python
@@ -99,6 +107,8 @@ Fixtures in a file named `conftest.py` are available to all tests in that folder
 
 ## 3. Parametrisation: data-driven tests
 
+> 💡 **In plain words:** parametrisation is one recipe cooked with different ingredients: the same login test run with 20 username and password pairs, each reported separately.
+
 ```python
 import pytest
 
@@ -115,6 +125,8 @@ def test_login_errors(driver, username, password, expected_error):
 One function, four test runs, four results in the report. Combine with Day 16's `DataReader` to load the rows from a CSV file.
 
 ## 4. Markers
+
+> 💡 **In plain words:** markers are coloured stickers on tests ("smoke", "slow", "payments"), so you can say "run only the red-sticker tests".
 
 ```python
 @pytest.mark.smoke

@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 1: Testing Basics and AI Foundations
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 You cannot test every input, so you need a method to choose the few inputs that find the most bugs. Today you learn the five techniques that every tester uses and every interviewer asks about. Later, when AI generates test cases for you (Day 10), these techniques are how you check whether the AI did a good job.
@@ -22,7 +24,13 @@ You cannot test every input, so you need a method to choose the few inputs that 
 
 **Before you start.** Days 1 and 2 are done.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** A travel site has an age field for child tickets: ages 2 to 11 get a discount. You have 15 minutes before the developer's demo. You cannot test every age from 0 to 120, so you pick a handful that catch nearly every real bug: 1, 2, 11, 12, plus a letter and an empty box. The techniques today tell you which handful, and why.
+
 ## 1. Equivalence partitioning (EP)
+
+> 💡 **In plain words:** a bakery tasting one biscuit from each tray instead of every biscuit. If one biscuit from a tray is fine, the rest of that tray probably is too. Each tray is a **partition**.
 
 Divide the inputs into groups (partitions) where the system should behave the same way. Test one value from each group: if one value works, the others in that group probably do too.
 
@@ -42,6 +50,8 @@ Five tests cover what would otherwise be thousands.
 
 ![Boundary values on a number line](../images/d03-boundary-values.svg)
 
+> 💡 **In plain words:** mistakes hide at the edges. A ride says "minimum height 120 cm": the dangerous cases are 119, 120 and 121 cm, not 150 cm. Developers often write `>` where they meant `>=`.
+
 Bugs gather at the edges, because developers mix up `<` and `<=`. Test the values at and around each boundary.
 
 **Example:** age 18 to 60.
@@ -54,6 +64,8 @@ Use EP and BVA together: EP picks the groups, BVA tests their edges.
 **Example for text length:** a username must be 5 to 15 characters. Test lengths 4, 5, 15, 16 (and 0 for empty).
 
 ## 3. Decision table testing
+
+> 💡 **In plain words:** a decision table is a restaurant combo menu: burger yes/no, fries yes/no, drink yes/no. Listing every combination makes sure you never forget "burger and drink but no fries".
 
 Use a decision table when the output depends on a combination of conditions. Each column is a rule: one combination and its expected result.
 
@@ -72,6 +84,8 @@ Three yes/no conditions give 2 × 2 × 2 = 8 rules and 8 tests. Decision tables 
 ## 4. State transition testing
 
 ![Lockout state transitions](../images/d03-lockout-states.svg)
+
+> 💡 **In plain words:** think of a traffic light, or a parcel: ordered → packed → shipped → delivered. You test the allowed moves, and also the forbidden ones (can a delivered parcel go back to "packed"?).
 
 Use it when the system has states and events move it between them. Examples: an order (placed, paid, shipped, delivered, cancelled) or a login with lockout.
 
@@ -98,6 +112,8 @@ Tests come from the transitions:
 Always test **invalid transitions** too (test 5): events that should not change the state. For example, a cancelled order should not move to shipped.
 
 ## 5. Error guessing
+
+> 💡 **In plain words:** experience-based guessing, like an old mechanic who hears a noise and says "check the belt first". Testers learn where software usually breaks: empty fields, special characters, double clicks, the 31st of the month.
 
 Use your experience to guess where bugs hide. It is not random: it comes from a checklist of common mistakes.
 

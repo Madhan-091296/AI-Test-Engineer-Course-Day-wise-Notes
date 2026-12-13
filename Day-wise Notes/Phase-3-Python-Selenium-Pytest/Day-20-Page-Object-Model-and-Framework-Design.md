@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 3: Python, Selenium and Pytest Essentials
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 When the login page changes, you want to fix one file, not fifty tests. The Page Object Model (POM) makes that possible. Today you restructure your Day 17 to 19 work into a proper framework skeleton with page objects, a base class, configuration, logging and data-driven tests. This skeleton grows into your Day 25 framework and capstone.
@@ -22,7 +24,13 @@ When the login page changes, you want to fix one file, not fifty tests. The Page
 
 **Before you start.** Days 16 to 19 done. `pip install selenium pytest pytest-html openpyxl`.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** The shop's designers rename the login button's id. In a badly organised suite, 80 tests fail and someone spends a day fixing them. In a suite built with the Page Object Model, you change one line in one file. That is the difference between automation that lasts years and automation that gets abandoned.
+
 ## 1. The Page Object Model
+
+> 💡 **In plain words:** a page object is a TV remote for one page: the test presses "login(user, password)", and only the remote knows which wires (locators) are inside. If the wiring changes, you fix the remote, not every test.
 
 **Without POM**, every test contains locators:
 
@@ -51,6 +59,8 @@ Rules for page objects:
 ## 2. Framework layers
 
 ![Framework layers](../images/d22-framework-layers.svg)
+
+> 💡 **In plain words:** a framework is a well-organised kitchen: ingredients in one place (test data), tools in another (utilities), recipes (tests) separate from the appliances (page objects). Anyone can find anything.
 
 ```
 saucedemo-framework/

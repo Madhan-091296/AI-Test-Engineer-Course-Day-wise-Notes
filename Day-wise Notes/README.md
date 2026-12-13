@@ -43,14 +43,17 @@ Total: 45 days. Bug reporting and test documentation share one day (Day 13), and
 Every day's notes follow the same structure:
 
 1. **Day at a glance:** timing, learning objectives, what you need before you start.
-2. **Concepts:** the theory, with tester-friendly examples.
-3. **Hands-on lab:** step-by-step, with working code from Phase 3 onwards.
-4. **Assignment:** what to submit before the next day.
-5. **Quiz:** 8 to 10 questions with hidden answers.
-6. **Interview questions:** with model answers.
-7. **Recap:** the five things to remember.
+2. **At work:** a short real-job story showing where that day's skill is used, set in a different industry each day (food delivery, banking, travel, hospitals, e-commerce...).
+3. **Concepts:** the theory, with tester-friendly examples. Before each hard idea, an **In plain words** box explains it with an everyday comparison (an API is a restaurant waiter, a fixture is a theatre's stage crew, RAG is an open-book exam).
+4. **Hands-on lab:** step-by-step, with working code from Phase 3 onwards.
+5. **Assignment:** what to submit before the next day.
+6. **Quiz:** 8 to 10 questions with hidden answers.
+7. **Interview questions:** with model answers.
+8. **Recap:** the five things to remember.
 
-Every day has colourful diagrams (68 in total, in the [images](images/) folder) that explain the key ideas at a glance. To change a diagram, edit `images/_generate_diagrams.py` and run `python images/_generate_diagrams.py`.
+New to the field? Every unfamiliar word is explained simply in the [Glossary](Glossary.md) (135 terms, each linked to the day that teaches it). No technical background is assumed: Day 1 starts from "what is testing?".
+
+Every day has colourful diagrams (75 in total, in the [images](images/) folder) that explain the key ideas at a glance. To change a diagram, edit `images/_generate_diagrams.py` and run `python images/_generate_diagrams.py`.
 
 Answers are inside collapsible `<details>` blocks. Open the files in VS Code's Markdown preview (Ctrl+Shift+V) or on GitHub to see them collapsed.
 

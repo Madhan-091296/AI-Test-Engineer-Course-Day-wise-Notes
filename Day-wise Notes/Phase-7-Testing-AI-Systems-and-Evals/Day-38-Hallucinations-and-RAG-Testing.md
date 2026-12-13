@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 7: Testing AI Systems and Evals
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 Today you learn to catch an AI system when it states false things with confidence, and to measure how often it does so. By the end of the lab you will have a small retrieval-augmented (RAG) bot, a set of trap questions, and a single number: its hallucination rate.
@@ -28,7 +30,13 @@ Today you learn to catch an AI system when it states false things with confidenc
 
 The lab code is also saved next to this file in [Day-38-lab-code/](Day-38-lab-code/).
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** The support bot tells a customer they can return a used phone within 30 days. The real policy is 14 days for unused items. The customer posts a screenshot online. This is a hallucination, and it costs money and trust. Today you learn to find these before customers do, and to test bots that answer from company documents (RAG).
+
 ## 1. Hallucinations: what, which kinds, and why
+
+> 💡 **In plain words:** a hallucination is a confident, fluent, made-up answer, like a tourist guide who doesn't know the answer but invents a convincing story rather than say "I don't know".
 
 A hallucination is model output that sounds confident and plausible but is false, unsupported by the given source, or invented. For a tester, the important word is *confident*: the model gives no signal that it is guessing, so the bug looks like a correct answer.
 
@@ -72,6 +80,8 @@ You detect hallucinations by checking each claim in an answer against a trusted 
 
 ### Grounding
 
+> 💡 **In plain words:** a **grounded** answer is like a student's essay where every claim has a reference to the textbook. If a sentence is not supported by the sources, it may be invented.
+
 Grounding means the model's answer is tied to a specific, trusted source rather than to its general memory. You ground a bot by:
 
 - Giving it the relevant documents in the prompt (this is what RAG does).
@@ -88,6 +98,8 @@ A citation is the bot pointing to the chunk or document that supports each claim
 2. You can test the citation itself: does the cited document exist, and does it actually say what the answer claims? A real citation attached to an unsupported claim is still a hallucination.
 
 ## 3. RAG basics and the four RAG metrics
+
+> 💡 **In plain words:** RAG is an open-book exam: before answering, the AI looks up the relevant pages in your company's documents. Two things can go wrong: it opens the wrong pages (retrieval), or it misreads the right ones (generation). You test both.
 
 RAG (retrieval-augmented generation) answers a question in two steps: first it fetches the most relevant pieces of your documents, then the LLM writes an answer from those pieces. It is the most common way companies ground a chatbot in their own data, so it is the AI system you are most likely to test.
 

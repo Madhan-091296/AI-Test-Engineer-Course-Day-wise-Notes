@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 6: Building AI Agents
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 One agent doing everything gets confused and expensive. Splitting work between specialised agents (a planner, an executor, a reporter) makes each part simpler and easier to test. Today you learn multi-agent patterns, the main frameworks (LangGraph, CrewAI, Google ADK), and the controls a real pipeline needs: human approval, guardrails, and cost and latency limits. You build a three-step pipeline that plans, runs and reports a regression pack.
@@ -22,7 +24,13 @@ One agent doing everything gets confused and expensive. Splitting work between s
 
 **Before you start.** Days 30 to 33 done. Your Day 25 framework.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** A release pipeline uses three AI helpers: one reads the code change and decides which areas are risky, one picks the tests to run, one writes the summary for the release manager. A human approves before anything is run on the shared environment. This is a multi-agent system, and your job is to make it reliable and to test it.
+
 ## 1. Why multi-agent?
+
+> 💡 **In plain words:** one person doing everything in a restaurant is slow and makes mistakes; a kitchen with a chef, a waiter and a cashier, each with a clear job, works better. Multi-agent systems split an AI job the same way.
 
 | Single agent | Multi-agent |
 | --- | --- |
@@ -61,6 +69,8 @@ Frameworks change fast. Learn the concepts (state, nodes, tools, handoffs, appro
 **Go deeper:** [Day 35: LangChain and LangGraph](Day-35-LangChain-and-LangGraph.md) builds these ideas hands-on, and [Day 36: Amazon Bedrock and Bedrock Agents](Day-36-Amazon-Bedrock-and-Bedrock-Agents.md) covers managed agents on AWS.
 
 ## 4. Human-in-the-loop, guardrails, cost and latency
+
+> 💡 **In plain words:** human-in-the-loop is a bank's "second signature" rule: the system can prepare the payment, but a person must approve before money moves.
 
 **Human approval** before: running against shared environments, creating or closing Jira tickets, anything costly or irreversible.
 

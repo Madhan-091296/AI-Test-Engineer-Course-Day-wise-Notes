@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 1: Testing Basics and AI Foundations
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 You do not need to know the maths behind AI to use it well, but you do need to know how it behaves: what it is good at, where it fails, and why the same question can give different answers. Today you learn the handful of ideas that explain almost every surprise you will meet when using AI for testing.
@@ -22,9 +24,15 @@ You do not need to know the maths behind AI to use it well, but you do need to k
 
 **Before you start.** Free accounts on at least two of: Claude (https://claude.ai), ChatGPT (https://chatgpt.com), Gemini (https://gemini.google.com).
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** Your manager says "let's use AI to write our test cases". A colleague pastes a requirement into a chatbot and gets 40 confident-sounding test cases, three of which test a feature the product does not have. Knowing how these models work tells you why that happened and how much you can trust the output.
+
 ## 1. What an LLM is
 
 ![Next-token prediction](../images/d05-next-token.svg)
+
+> 💡 **In plain words:** an LLM is a super-powered autocomplete. It has read a huge library and learnt which words usually come next. It does not look facts up the way a search engine does; it predicts a likely answer, which is usually, not always, right.
 
 A **large language model (LLM)** is a program trained on a huge amount of text to predict the next piece of text. Given "The login button is", it predicts what most likely comes next. Repeating this prediction many times produces sentences, test cases and code.
 
@@ -47,6 +55,8 @@ Key points for testers:
 
 ## 2. Tokens and the context window
 
+> 💡 **In plain words:** **tokens** are word pieces; the model counts and charges by them. The **context window** is its short-term memory: like a whiteboard of fixed size. When it is full, the oldest writing gets wiped.
+
 - **Token:** the unit an LLM reads and writes, about 3 to 4 characters of English, or about three quarters of a word. "Regression testing" is roughly 3 tokens.
 - **Context window:** the maximum number of tokens the model can consider at once: your prompt, any pasted documents, the conversation so far and its answer. Modern models handle hundreds of thousands of tokens, but chat apps may limit uploads.
 
@@ -57,6 +67,8 @@ Why testers care:
 - API usage is billed per token (Day 30).
 
 ## 3. Why answers vary: temperature and sampling
+
+> 💡 **In plain words:** **temperature** is a creativity dial. Low: the model picks the most likely next word, like a careful accountant. High: it takes more chances, like a poet. Testers usually want it low.
 
 When the model chooses the next token, it picks from many likely options. **Temperature** controls how adventurous that choice is:
 
@@ -69,6 +81,8 @@ Chat apps choose these settings for you, and some newer models fix them entirely
 - When you test an AI feature, you test it many times and measure a rate (Day 37).
 
 ## 4. Hallucination
+
+> 💡 **In plain words:** a hallucination is a confident wrong answer, like a student who did not study but writes a fluent, convincing essay anyway. It sounds right, which is exactly why you must check it.
 
 A **hallucination** is a confident answer that is false or invented. Examples you will meet in QA work:
 

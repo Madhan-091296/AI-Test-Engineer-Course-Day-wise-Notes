@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 2: AI for Manual Testing
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 Tests are only as good as their data. Today you learn which kinds of data a test needs (valid, invalid, boundary, edge), how to generate realistic synthetic data with AI, and how to mask real data so it is safe to use. You will build datasets for three forms.
@@ -22,6 +24,10 @@ Tests are only as good as their data. Today you learn which kinds of data a test
 
 **Before you start.** Days 3 and 10 done.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** You need 200 users to test a loyalty-points feature: new and old accounts, different countries, edge birthdays, people with zero points. Copying real customer data from production is quick but illegal in many places. Making realistic fake data, fast, is the skill for today.
+
 ## 1. Data categories
 
 ![Test data categories](../images/d11-data-categories.svg)
@@ -40,6 +46,8 @@ A good dataset is a table where every row says **what it tests** and **what shou
 
 ## 2. Synthetic data vs production data vs masked data
 
+> 💡 **In plain words:** **synthetic** data is a film set: it looks like a real street, but nobody lives there. **Masked** data is a real photo with faces blurred. **Production** data is the real street with real people, which you must not use freely.
+
 | Type | What it is | Pros | Cons |
 | --- | --- | --- | --- |
 | Synthetic | Generated from scratch, fake but realistic | Safe, any shape you need, any edge case | May miss real-world quirks |
@@ -47,6 +55,8 @@ A good dataset is a table where every row says **what it tests** and **what shou
 | Masked | Real data with sensitive values replaced | Realistic shape, safe if done well | Masking must be complete and consistent |
 
 ### Masking techniques
+
+> 💡 **In plain words:** masking is like redacting a document with a black marker: the shape stays, so it is still useful for testing, but the private details are gone.
 
 - **Substitution:** replace names with fake names from a list.
 - **Shuffling:** swap values between rows (careful: may still reveal real values).

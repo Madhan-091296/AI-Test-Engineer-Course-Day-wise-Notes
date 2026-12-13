@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 1: Testing Basics and AI Foundations
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 Today you learn the vocabulary testers use every day: levels of testing (unit to acceptance), functional vs non-functional testing, and the release-time checks (smoke, sanity, regression, retesting). Interviewers ask about these terms more than any other topic.
@@ -22,9 +24,15 @@ Today you learn the vocabulary testers use every day: levels of testing (unit to
 
 **Before you start.** Day 1 is done.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** A bank's mobile app gets a small change: the font on the balance screen. Your lead says "just do a quick smoke and regression before release". Knowing what those words mean decides whether you spend 20 minutes or two days, and whether you check only the balance screen or every money transfer too. Today gives you that vocabulary.
+
 ## 1. Test levels
 
 ![Test pyramid](../images/d02-test-pyramid.svg)
+
+> 💡 **In plain words:** test levels are like checking a car being built: each part on its own (**unit**), the engine connected to the gearbox (**integration**), the whole car on a test track (**system**), and finally the customer test-drives it (**acceptance**).
 
 | Level | What is tested | Who usually tests | Example on Sauce Demo |
 | --- | --- | --- | --- |
@@ -44,6 +52,8 @@ Types of UAT:
 
 ![Functional vs non-functional](../images/d02-functional-vs-nonfunctional.svg)
 
+> 💡 **In plain words:** **functional** asks "does the lift go to the floor I pressed?". **Non-functional** asks "how fast, how many people can it carry, is it safe, can a wheelchair user reach the buttons?"
+
 **Functional testing** checks *what* the system does: features and business rules.
 
 **Non-functional testing** checks *how well* it does it: speed, security, usability and more.
@@ -62,6 +72,8 @@ Types of UAT:
 ## 3. Release-time testing: smoke, sanity, regression, retesting
 
 ![Smoke, sanity, retesting, regression](../images/d02-release-checks.svg)
+
+> 💡 **In plain words:** after a plumber fixes your kitchen tap: **retesting** is checking that tap again; **regression** is checking the bathroom tap and the shower still work too; **smoke** is a 2-minute "is water coming out at all?"; **sanity** is a quick focused look at the fixed area.
 
 These four are the most confused terms in interviews. Learn them with one scenario: a new build arrives with a fix for a cart bug.
 

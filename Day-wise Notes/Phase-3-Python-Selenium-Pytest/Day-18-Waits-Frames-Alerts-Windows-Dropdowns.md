@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 3: Python, Selenium and Pytest Essentials
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 Modern pages load content late, open new tabs, show pop-ups and embed other pages. Today you learn to handle all of these, and above all to wait correctly, which is the number one cause of flaky tests.
@@ -22,9 +24,15 @@ Modern pages load content late, open new tabs, show pop-ups and embed other page
 
 **Before you start.** Day 17 done. Practice site: https://the-internet.herokuapp.com.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** Your automated test passes on your laptop but fails on the build server every few runs. The reason: the server is slower, and the test clicks a button before it has appeared. Most "random" automation failures in real teams are timing problems. Today you learn how to wait properly.
+
 ## 1. Why waits matter
 
 ![Sleep vs explicit wait](../images/d20-sleep-vs-wait.svg)
+
+> 💡 **In plain words:** a web page loads like food arriving at a restaurant table: not all at once. Clicking too early is like trying to eat before the plate arrives.
 
 Your script runs faster than the page. If it looks for an element before JavaScript has added it, it fails with `NoSuchElementException`, even though the element appears a moment later. The test is then **flaky**: it passes sometimes and fails sometimes.
 
@@ -41,6 +49,8 @@ driver.implicitly_wait(10)
 Applies to every `find_element` call: keep retrying for up to 10 seconds. Simple, but it only waits for *presence*, not for *visible* or *clickable*, and it slows down checks that expect an element to be absent.
 
 ### Explicit wait (recommended)
+
+> 💡 **In plain words:** an explicit wait is "wait until the bus arrives, but give up after 10 minutes": you wait only as long as needed. `time.sleep(10)` is waiting 10 minutes at the stop even if the bus came after one.
 
 Wait for a specific condition on a specific element:
 
@@ -117,6 +127,8 @@ alert.accept()            # OK
 While an alert is open, the page cannot be used. Handle it before anything else.
 
 ## 5. Frames (iframes)
+
+> 💡 **In plain words:** an iframe is a window inside a page showing another page, like a TV on a wall. Your script must "look into the TV" (switch to the frame) before it can see what is inside.
 
 A frame is a page inside a page. Selenium cannot see inside it until you switch into it.
 

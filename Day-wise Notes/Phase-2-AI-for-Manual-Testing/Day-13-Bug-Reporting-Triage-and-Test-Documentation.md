@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 2: AI for Manual Testing
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 Two kinds of documents carry a tester's work to the rest of the team: **bug reports** (what is broken) and **test documentation** (what we tested and whether we can release). Today you use AI to draft both faster (turning rough notes into bug reports, suggesting severity, spotting duplicates, summarising logs, drafting test plans and summary reports) and you learn to review the drafts critically, because AI fills gaps with confident filler.
@@ -22,6 +24,10 @@ Two kinds of documents carry a tester's work to the rest of the team: **bug repo
 6. Review AI-drafted documents for generic filler and invented facts.
 
 **Before you start.** Days 4, 9 and 10 done; your Jira project from Day 4.
+
+## At work: where today's skill is used
+
+> 🏢 **At work.** It's release day. The release manager asks three questions: what did we test, what is still broken, and is it safe to go? You answer with a test summary report, a list of open bugs ranked by risk, and a traceability matrix showing every requirement was tested. Good documentation is what lets a whole company decide in ten minutes.
 
 ## Part A: Bug reports and triage
 
@@ -99,6 +105,8 @@ Do not speculate beyond the log.
 
 ## 5. Bug triage
 
+> 💡 **In plain words:** triage comes from hospitals: in a busy emergency room, staff quickly decide who is treated first. Bug triage does the same for a list of bugs: fix now, fix later, or won't fix.
+
 **Triage** is a regular meeting (often daily or twice a week) where the team reviews new bugs.
 
 | Who | Role |
@@ -114,6 +122,8 @@ For each bug they decide: valid or not; duplicate or not; severity and priority;
 ## 6. Test strategy vs test plan
 
 ![Test documents](../images/d14-test-documents.svg)
+
+> 💡 **In plain words:** the **strategy** is the company's general travel policy ("we fly economy, we always buy insurance"); the **plan** is the itinerary for one specific trip (dates, people, bookings).
 
 | | Test strategy | Test plan |
 | --- | --- | --- |
@@ -142,6 +152,8 @@ In Agile teams, the plan is often a short page per release or epic, not a 40-pag
 | Approvals | Who signs off |
 
 ## 8. Requirements traceability matrix (RTM)
+
+> 💡 **In plain words:** an RTM is a checklist that links each promise (requirement) to its proof (test cases and results), so nothing promised to the customer is left untested.
 
 The RTM links each requirement to its test cases, results and defects.
 

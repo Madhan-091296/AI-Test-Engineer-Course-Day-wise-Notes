@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 5: API, Performance, Mobile and Visual Testing
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 Today is a broad overview of two specialist areas every test engineer should understand: performance testing (does it stay fast under load?) and mobile testing (does it work on real phones?). You will run a small load test with Locust and ask AI to interpret the results, and see how Appium and device clouds work.
@@ -22,11 +24,17 @@ Today is a broad overview of two specialist areas every test engineer should und
 
 **Before you start.** Day 27 done. `pip install locust`.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** A sale starts at 8 p.m. and 50,000 people will hit the site at once. Last year it crashed at 8:02. This year you run a load test a week before, find the slow database query and fix it. In the same team, someone must also check the app on a cheap Android phone with a weak network, because that is what many customers actually use.
+
 ## Part 1: Performance testing
 
 ### 1. Types of performance tests
 
 ![Performance test types](../images/d30-perf-types.svg)
+
+> 💡 **In plain words:** **load** test: a normal busy Saturday in a shop. **Stress** test: Black Friday, until something breaks. **Spike** test: a bus full of tourists arriving at once. **Soak** test: staying open for 48 hours straight to see what wears out.
 
 | Type | Question | Shape of load |
 | --- | --- | --- |
@@ -38,6 +46,8 @@ Today is a broad overview of two specialist areas every test engineer should und
 | Volume | Does it cope with large data? | Big database, large files |
 
 ### 2. Key metrics
+
+> 💡 **In plain words:** **P95 response time** means 95 of every 100 customers were served within this time; it shows the experience of the unlucky ones, which an average hides.
 
 | Metric | Meaning | Why it matters |
 | --- | --- | --- |
@@ -95,6 +105,8 @@ Example target (SLA): "At 500 concurrent users, P95 response time under 800 ms a
 ### 7. Appium
 
 ![Appium architecture](../images/d30-appium.svg)
+
+> 💡 **In plain words:** Appium is the Selenium of phones: a remote control that taps, swipes and types in mobile apps.
 
 **Appium** is the standard open-source tool for automating native, hybrid and mobile web apps, using the same WebDriver protocol as Selenium.
 

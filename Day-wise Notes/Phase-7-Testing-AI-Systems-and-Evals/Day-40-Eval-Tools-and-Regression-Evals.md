@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 7: Testing AI Systems and Evals
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 An **eval** is a test suite for AI quality: a dataset, metrics and thresholds, run automatically. Today you meet the main eval and observability tools (DeepEval, Ragas, promptfoo, LangSmith, Langfuse), then build an eval suite inside Pytest that fails the build when a prompt change lowers quality, exactly like a regression test.
@@ -23,9 +25,15 @@ An **eval** is a test suite for AI quality: a dataset, metrics and thresholds, r
 
 **Before you start.** Days 37 to 39 done: golden dataset, bot and calibrated judge.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** A developer changes one line in the chatbot's instructions to make it "friendlier". Nobody notices that it now forgets the return-policy rules. Your eval suite runs automatically on every change, through the real API and the real chat screen, scores the answers in layers, and blocks the release because two critical answers became wrong.
+
 ## 1. Evals
 
 ![Eval gate](../images/d40-eval-gate.svg)
+
+> 💡 **In plain words:** an eval is a regression test for AI quality: a fixed exam the AI must pass, with a minimum score, run automatically every time something changes.
 
 | Kind | When | What |
 | --- | --- | --- |
@@ -100,6 +108,8 @@ Tracing records every step of an AI request: the prompt, retrieved chunks, tool 
 
 ## 3. Metrics, thresholds and datasets
 
+> 💡 **In plain words:** a threshold is the pass mark: "at least 90% correct, and every safety question correct". Below it, the build fails, the same way a failing unit test stops a release.
+
 - **Pick few metrics that match the risks:** correctness and faithfulness for a support bot; tool-call accuracy for an agent (Day 41); safety for anything public.
 - **Thresholds are business decisions,** proposed by QA with data: for example "correctness pass rate ≥ 90% overall, ≥ 95% on refunds, and 100% on critical cases".
 - **Critical cases** (legal, money, safety) are hard gates: any failure fails the build.
@@ -108,6 +118,8 @@ Tracing records every step of an AI request: the prompt, retrieved chunks, tool 
 - **Cost:** evals call models; keep a fast "smoke eval" (20 cases) for every commit and the full eval nightly or before release.
 
 ## 4. Evaluating an AI app end to end, through its UI and API
+
+> 💡 **In plain words:** this is a mystery shopper for your chatbot: you use the real app the way a customer does (type in the chat box, or call its API), then mark each answer against the answer key.
 
 So far the evals called the bot as a Python function. In real projects the AI feature is inside an application: a chat widget on a web page, behind an API, built by another team. You test it the way users and other systems use it, exactly like any other application, then score the answers.
 
@@ -130,6 +142,8 @@ So far the evals called the bot as a Python function. In real projects the AI fe
 Run all cases through the API (fast), and a smaller set of critical cases through the UI (slower but closest to the user).
 
 ### Layered scoring: why one score is never enough
+
+> 💡 **In plain words:** one score can fool you: "30 days" and "14 days" sound 95% alike to a similarity score. So you check in layers, like airport security: a rules check for hard facts, a meaning check, a judge for nuance, and a stopwatch for speed.
 
 | Layer | Catches | Misses | Cost |
 | --- | --- | --- | --- |

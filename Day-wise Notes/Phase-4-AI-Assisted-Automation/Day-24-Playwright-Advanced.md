@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 4: AI-Assisted Automation
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 Today you use the Playwright features that make it so strong for real projects: custom fixtures, multiple browser contexts, network interception and mocking, saved login state, tracing, screenshots and video, and parallel runs. The highlight is the trace viewer, which lets you replay a failed test step by step.
@@ -22,9 +24,15 @@ Today you use the Playwright features that make it so strong for real projects: 
 
 **Before you start.** Day 23 done. `pip install pytest-xdist`.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** You need to test a chat feature where two users message each other, a payment page when the payment provider is down, and 400 tests that must finish in 10 minutes. Playwright's advanced features (several browsers in one test, fake network replies, parallel runs) make these possible.
+
 ## 1. Browser, context and page
 
 ![Browser, context, page](../images/d26-browser-context-page.svg)
+
+> 💡 **In plain words:** the **browser** is the building, a **context** is a private flat inside it with its own keys and cookies, and a **page** is a room (a tab). Two contexts are two people who do not share logins.
 
 ```
 Browser (one Chromium process)
@@ -136,6 +144,8 @@ Keep auth files out of Git (add `auth/` to `.gitignore`); they contain session d
 
 ## 4. Network interception and mocking
 
+> 💡 **In plain words:** mocking the network is like a film studio's fake phone call: you script exactly what the "other side" says ("payment failed"), so you can test situations that are hard to create for real.
+
 `page.route(pattern, handler)` intercepts matching requests.
 
 **Block images to speed up tests:**
@@ -195,6 +205,8 @@ The **trace viewer** shows, for every step: the action, a DOM snapshot before an
 Debug interactively: `PWDEBUG=1 pytest -k checkout` (PowerShell: `$env:PWDEBUG="1"; pytest -k checkout`) opens the inspector and pauses; or put `page.pause()` in a test.
 
 ## 6. Parallel runs
+
+> 💡 **In plain words:** parallel testing is opening more checkout counters in a supermarket: the same queue of tests finishes much sooner, as long as the tests don't fight over the same trolley (data).
 
 ```bash
 pytest -n 4          # 4 workers with pytest-xdist

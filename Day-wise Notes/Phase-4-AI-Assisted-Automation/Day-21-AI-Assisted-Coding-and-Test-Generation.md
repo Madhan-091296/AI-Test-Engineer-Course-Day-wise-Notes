@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 4: AI-Assisted Automation
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 Today you use AI coding assistants (GitHub Copilot, Claude, ChatGPT) to generate, explain, refactor and debug test code, and you convert your Day 10 manual test cases into Selenium and Pytest scripts. The rule for the whole phase: **always run, read and understand generated code before you keep it.**
@@ -22,7 +24,13 @@ Today you use AI coding assistants (GitHub Copilot, Claude, ChatGPT) to generate
 
 **Before you start.** Day 20 framework working. VS Code with GitHub Copilot (free tier available) and/or access to Claude or ChatGPT.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** A tester uses an AI assistant to write a Playwright test in 2 minutes instead of 30. It runs green. In review, a colleague notices it never actually checks the result, so it would pass even if the feature was broken. AI makes you faster only if you can review its code; today teaches both.
+
 ## 1. Kinds of AI coding help
+
+> 💡 **In plain words:** AI coding tools are a very fast junior pair-programmer: good at drafts, boilerplate and explanations; it still needs a senior (you) to check every line.
 
 | Tool type | Examples | Best for |
 | --- | --- | --- |
@@ -72,6 +80,8 @@ Expected: Error "Error: Postal Code is required" is shown; user stays on the che
 ## 3. Reviewing AI-generated test code
 
 ![AI code review steps](../images/d23-ai-code-review.svg)
+
+> 💡 **In plain words:** a test that cannot fail is like a smoke alarm without a battery: it looks reassuring and protects nothing. Always ask "would this test fail if the feature were broken?"
 
 ### Common flaws in AI test code
 

@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 1: Testing Basics and AI Foundations
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 The quality of AI output depends mostly on the quality of your prompt. Today you learn a simple, repeatable pattern for writing prompts, plus three techniques that make answers more reliable. You will leave with a personal prompt library you will use every day from Phase 2 onwards.
@@ -22,7 +24,13 @@ The quality of AI output depends mostly on the quality of your prompt. Today you
 
 **Before you start.** Day 5 is done; an AI chat tool account.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** Two testers ask an AI tool for login test cases. One types "write login tests" and gets ten generic cases. The other gives the role, the actual business rules, the format the team uses in TestRail and two examples; the result can be imported directly after a quick review. Same tool, very different value: the difference is the prompt.
+
 ## 1. Why prompts matter
+
+> 💡 **In plain words:** a prompt is a brief to a very fast new colleague who knows nothing about your project. "Make a cake" gets you any cake. "A 1 kg eggless chocolate cake for 8 people, ready by 6 p.m." gets you what you need.
 
 Compare:
 
@@ -36,6 +44,8 @@ The weak prompt gets generic tests that ignore your rules. The strong prompt get
 
 ![RCTFC prompt pattern](../images/d06-rctfc.svg)
 
+> 💡 **In plain words:** RCTFC is a checklist for a good brief: who they should act as (**Role**), the background (**Context**), the job (**Task**), how to hand it back (**Format**), and the rules (**Constraints**).
+
 | Part | What to write | Example |
 | --- | --- | --- |
 | **R**ole | Who the AI should act as | "You are a senior QA engineer with 10 years in e-commerce testing." |
@@ -47,6 +57,8 @@ The weak prompt gets generic tests that ignore your rules. The strong prompt get
 The last constraint is the most useful line in this course: **tell the AI to ask instead of assume.** It cuts hallucinated business rules dramatically.
 
 ## 3. Few-shot prompting
+
+> 💡 **In plain words:** showing two finished examples before asking for more, the way you show a new joiner two well-written bug reports before they write their first.
 
 Give one to three examples of the output you want. The model copies the style, detail level and format.
 

@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 1: Testing Basics and AI Foundations
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 Today you learn what testing is, where it fits in a software project, and who does what in a QA team. By the end you will have studied a real web app and written a list of what could go wrong in it, which is the first skill every tester needs.
@@ -22,7 +24,13 @@ Today you learn what testing is, where it fits in a software project, and who do
 
 **Before you start.** A laptop with Chrome. No coding is needed today.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** You join a food-delivery app team on Monday. On Thursday a new "pay with wallet" button goes live. Before it does, the team asks you one question: *is it safe to release?* Developers checked that their own code runs. Your job is different: think like thousands of real customers (a phone with 2% battery, a wallet with exactly enough money, two taps in a row) and find what breaks before customers do. Today is about that mindset.
+
 ## 1. What testing is and why it matters
+
+> 💡 **In plain words:** testing is a test drive before you buy the car. You do not only check that it starts; you try the brakes, the reverse gear, the rain wipers and the horn, because the buyer will use all of them.
 
 Software testing is checking that software does what it should, and finding where it does not, before users do. Testing gives the team information: what works, what is broken, and how risky it is to release.
 
@@ -42,6 +50,8 @@ Testing cannot prove software has no bugs. It can only show that bugs exist, and
 
 ![Error leads to defect leads to failure](../images/d01-error-defect-failure.svg)
 
+> 💡 **In plain words:** a cook misreads the recipe (**error**, a human mistake), so the dish has salt instead of sugar (**defect**, the mistake now sits in the product), and the customer spits out the dessert (**failure**, the mistake is seen in use).
+
 These three words describe a chain of events:
 
 - **Error (mistake):** a human action that is wrong. A developer types `>` instead of `>=`.
@@ -53,6 +63,8 @@ A defect that never runs never causes a failure, which is why some bugs stay hid
 ### Seven testing principles
 
 ![Seven testing principles](../images/d01-seven-principles.svg)
+
+> 💡 **In plain words:** testing is like a doctor's check-up. It can find illness, but a clean check-up does not prove you are perfectly healthy; that is the first principle, "testing shows the presence of defects, not their absence".
 
 1. Testing shows the presence of defects, not their absence.
 2. Exhaustive testing is impossible: you cannot test every input, so you choose wisely (Day 3).
@@ -67,6 +79,8 @@ A defect that never runs never causes a failure, which is why some bugs stay hid
 ### SDLC (Software Development Life Cycle)
 
 ![SDLC phases](../images/d01-sdlc.svg)
+
+> 💡 **In plain words:** the SDLC is how a house gets built: plan, design, build, inspect, hand over the keys, then maintain it. The STLC is the inspector's own plan inside that project.
 
 The SDLC is the set of phases a team follows to build software.
 

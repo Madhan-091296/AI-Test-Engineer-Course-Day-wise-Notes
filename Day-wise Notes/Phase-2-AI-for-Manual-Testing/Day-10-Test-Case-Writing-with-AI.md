@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 2: AI for Manual Testing
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 Today you turn scenarios into detailed test cases that any tester can run, and you use AI to write them in a format ready for Excel or a test management tool. You will produce 30 test cases for a payment module. These same test cases become automation scripts on Day 21.
@@ -22,9 +24,15 @@ Today you turn scenarios into detailed test cases that any tester can run, and y
 
 **Before you start.** Days 3 and 9 done; Excel or Google Sheets.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** Your team is going on holiday and a new contractor will run your regression suite next week. If your test cases say "check payment works", the contractor cannot tell pass from fail. If they say exactly what to enter and what must appear, anyone can run them, and they can later be automated. Today you write that kind of test case.
+
 ## 1. Anatomy of a test case
 
 ![Test case anatomy](../images/d10-test-case-anatomy.svg)
+
+> 💡 **In plain words:** a test case is a recipe card: a name, ingredients (**test data** and **preconditions**), numbered steps, and a photo of the finished dish (**expected result**) to compare against.
 
 | Field | Purpose | Example |
 | --- | --- | --- |
@@ -40,6 +48,8 @@ Today you turn scenarios into detailed test cases that any tester can run, and y
 | Actual result, status | Filled during execution | Pass / Fail / Blocked |
 
 ## 2. Rules for good test cases
+
+> 💡 **In plain words:** write each case so that a stranger could run it tomorrow and reach the same verdict as you, without asking you a single question.
 
 1. **Atomic:** one test case checks one thing. "Login and change password" is two test cases.
 2. **Specific expected result:** "Error message shown" is weak; "Error 'Your card has expired' shown below the card field" is strong.

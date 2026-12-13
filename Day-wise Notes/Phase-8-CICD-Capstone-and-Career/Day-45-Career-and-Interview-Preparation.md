@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 8: CI/CD, Capstone and Career
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 The last day turns your 44 days of work into a job. You will see the QA roles that exist in the AI era, build a resume and GitHub portfolio around your projects, practise the most common interview questions across the course, and finish with a mock interview, the final exam and certificates.
@@ -21,6 +23,10 @@ The last day turns your 44 days of work into a job. You will see the QA roles th
 4. Answer common interview questions across manual, automation and AI testing.
 5. Handle coding and scenario rounds with confidence.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** Hiring managers spend about a minute on a resume and want proof, not lists of tools: a GitHub project, a result with a number, a clear story about a bug you found. Today you turn the 45 days into that proof, and practise the interview itself.
+
 ## 1. QA roles in the AI era
 
 | Role | Focus | Key skills from this course |
@@ -35,6 +41,8 @@ The last day turns your 44 days of work into a job. You will see the QA roles th
 Job descriptions often list: Python, Selenium or Playwright, Pytest, API testing (Postman, Requests or REST Assured), SQL, Git and CI (GitHub Actions, Jenkins), Agile, and increasingly "experience testing LLM applications", "prompt engineering", "evals" and "RAG".
 
 ## 2. Resume
+
+> 💡 **In plain words:** your resume is a film trailer, not the whole film: the best scenes (projects and results) in a few seconds, so the viewer wants to see more (call you for an interview).
 
 **Structure (1 page for under 5 years' experience, 2 pages maximum):**
 
@@ -56,6 +64,8 @@ Job descriptions often list: Python, Selenium or Playwright, Pytest, API testing
 Use real numbers from your capstone and labs. Never claim what you cannot explain in an interview. Keep it in plain text format that applicant tracking systems can read (no tables or images for key content).
 
 ## 3. GitHub portfolio and LinkedIn
+
+> 💡 **In plain words:** your GitHub is your shop window: an employer can walk past, look in and see real work, which is much stronger than saying "I know Playwright".
 
 **Pin 3 to 6 repositories:**
 

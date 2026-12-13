@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 7: Testing AI Systems and Evals
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 Keyword checks miss correct paraphrases, and humans cannot review thousands of answers. An **LLM-as-a-judge** uses one model to grade another model's output against a rubric. It scales, but it has biases of its own, so a tester must calibrate it against human labels before trusting it. Today you build a judge and measure how well it agrees with you.
@@ -22,7 +24,13 @@ Keyword checks miss correct paraphrases, and humans cannot review thousands of a
 
 **Before you start.** Days 37 and 38 done. `pip install anthropic pydantic`.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** You have 500 chatbot answers to check after every change. Reading them all takes two people a whole day. Instead you use a second AI as a marker with a strict marking scheme, check that it agrees with human markers, and only read the answers it flags. This is "LLM-as-a-judge", used by most teams that ship AI features.
+
 ## 1. Why an LLM judge?
+
+> 💡 **In plain words:** an LLM judge is an assistant examiner: a teacher with a precise marking scheme can check 500 papers, but you first spot-check their marking against the head examiner (a human) before trusting it.
 
 | Method | Handles paraphrases | Scales | Cost | Reliability |
 | --- | --- | --- | --- | --- |
@@ -33,6 +41,8 @@ Keyword checks miss correct paraphrases, and humans cannot review thousands of a
 Use all three together: rules for hard facts, a judge for nuance at scale, humans to calibrate the judge and review edge cases.
 
 ## 2. Rubrics
+
+> 💡 **In plain words:** a rubric is the marking scheme: exactly what earns 5 marks, what earns 3, what earns 0. Without it, two markers (human or AI) give different marks for the same answer.
 
 A **rubric** defines what "good" means, in criteria a judge (human or model) can apply consistently.
 
@@ -68,6 +78,8 @@ Tips:
 ## 4. Judge biases
 
 ![Judge biases](../images/d39-biases.svg)
+
+> 💡 **In plain words:** AI judges have habits, like a teacher who gives higher marks to longer essays or to the first essay they read. You test for these and design around them.
 
 | Bias | What happens | Mitigation |
 | --- | --- | --- |
@@ -105,6 +117,8 @@ Ask for **reasoning before the score** (it improves consistency and lets you aud
 ## 6. Calibration: can we trust this judge?
 
 ![Judge calibration](../images/d39-calibration.svg)
+
+> 💡 **In plain words:** calibration is checking a new kitchen scale with a known 1 kg weight before using it. You compare the judge's marks with human marks on the same answers; only if they agree well do you trust the judge.
 
 1. Take a sample of answers (30 to 100).
 2. Humans label them with the same rubric, without seeing the judge's verdict.

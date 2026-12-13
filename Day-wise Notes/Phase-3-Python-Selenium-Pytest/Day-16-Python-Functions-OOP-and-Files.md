@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 3: Python, Selenium and Pytest Essentials
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 Real test frameworks are built from functions, classes and modules, and they read test data from files. Today you learn all four, plus exception handling, and you build a reusable data reader that loads test data from CSV, JSON and Excel. You will use it in your framework on Day 20.
@@ -22,7 +24,13 @@ Real test frameworks are built from functions, classes and modules, and they rea
 
 **Before you start.** Day 15 done. Install the Excel library: `pip install openpyxl`.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** Your test scripts have grown to 15 files, each with its own copy of the login code. The login page changes and you must fix 15 places. Functions and classes let you write it once and reuse it everywhere, and reading test data from CSV or Excel lets non-programmers add test cases without touching code.
+
 ## 1. Functions
+
+> 💡 **In plain words:** a function is a recipe with a name. Write "how to make tea" once, then just say `make_tea()` whenever you need tea, optionally with options like `make_tea(sugar=2)`.
 
 A function is a named, reusable block of code.
 
@@ -48,6 +56,8 @@ print(login_data("locked_out_user", remember=True))
 Rules for good functions: one job, a clear name (verb + noun), a short docstring, and return values instead of printing when the result is used elsewhere.
 
 ## 2. Classes and objects (OOP)
+
+> 💡 **In plain words:** a **class** is a blueprint for a house; an **object** is an actual house built from it. Many houses (objects) can come from one blueprint, each with its own paint colour (data).
 
 A **class** is a blueprint; an **object** is one thing made from it. In test automation, classes model pages (Day 20), users and API clients.
 
@@ -127,6 +137,8 @@ openpyxl
 Then anyone can install everything with `pip install -r requirements.txt`. Use a virtual environment per project: `python -m venv .venv`, then activate it (`.venv\Scripts\activate` on Windows, `source .venv/bin/activate` on macOS/Linux).
 
 ## 4. Exceptions
+
+> 💡 **In plain words:** an exception is the program shouting "I can't do this!" (file missing, wrong number). Handling it is like a waiter saying "sorry, that dish is finished, can I offer this instead?" rather than the restaurant shutting down.
 
 When something goes wrong, Python raises an exception. Handle the ones you expect:
 

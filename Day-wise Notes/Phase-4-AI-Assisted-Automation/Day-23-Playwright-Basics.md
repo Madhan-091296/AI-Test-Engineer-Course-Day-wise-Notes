@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 4: AI-Assisted Automation
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 Playwright is a modern browser automation tool from Microsoft. It waits automatically, runs fast, works across Chromium, Firefox and WebKit, and comes with excellent tools for recording and debugging. Many new projects choose it over Selenium, so you should know both. Today you write your first Playwright suite on Sauce Demo.
@@ -21,6 +23,10 @@ Playwright is a modern browser automation tool from Microsoft. It waits automati
 5. Record a test with codegen and clean it up.
 
 **Before you start.** Day 19 done.
+
+## At work: where today's skill is used
+
+> 🏢 **At work.** A new project starts and the team picks Playwright over Selenium: it waits for elements automatically, records tests for you and runs fast in many browsers. Many teams are moving to it, so it is one of the most requested skills in job adverts for automation testers.
 
 ## 1. Why Playwright
 
@@ -107,6 +113,8 @@ Locators are **lazy**: they find the element each time they are used, so stale e
 
 ## 4. Actions and auto-waiting
 
+> 💡 **In plain words:** auto-waiting is a polite assistant who, when you say "click Pay", waits until the button is visible and enabled before clicking, so you do not have to write the waiting yourself.
+
 ```python
 page.goto(url)
 page.get_by_placeholder("Username").fill("standard_user")   # clears, then types
@@ -121,6 +129,8 @@ page.screenshot(path="page.png", full_page=True)
 Before each action, Playwright waits until the element is attached, visible, stable (not animating), enabled and not covered. No `WebDriverWait`, no `time.sleep`.
 
 ## 5. Web-first assertions
+
+> 💡 **In plain words:** a web-first assertion keeps checking for a few seconds, like looking at a kettle until it boils, instead of looking once and declaring "it's not boiling".
 
 `expect` retries until the condition is true or the timeout (5 s by default) passes:
 
@@ -140,6 +150,8 @@ expect(page.get_by_role("button", name="Login")).to_be_enabled()
 Prefer `expect(...)` over `assert locator.inner_text() == ...`: the plain assert reads the text once and does not wait.
 
 ## 6. Codegen: record a test
+
+> 💡 **In plain words:** codegen is a voice recorder for clicks: you use the site normally and it writes the test code. Treat it as a first draft, then tidy it.
 
 ```bash
 playwright codegen https://www.saucedemo.com

@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 3: Python, Selenium and Pytest Essentials
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 Automation starts with a programming language, and Python is the easiest to learn and the most used for testing and AI. Today you learn the basics (variables, data types, conditions and loops) through testing examples, and you use AI to explain code line by line.
@@ -22,6 +24,10 @@ Automation starts with a programming language, and Python is the easiest to lear
 
 **Before you start.** Install Python 3.10+ (https://www.python.org/downloads, tick "Add python.exe to PATH" on Windows) and VS Code with the Python extension.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** Every morning a tester spends 40 minutes copying test results from a report into a spreadsheet and counting passes and fails. A 20-line Python script does it in two seconds, every day, without mistakes. You do not need to become a developer; a little Python turns boring repeated jobs into one command.
+
 ## 1. Setup
 
 Check the install in a terminal:
@@ -41,6 +47,8 @@ Run it with `python hello.py`, or the Run button in VS Code.
 ## 2. Variables and data types
 
 ![Python data types](../images/d16-data-types.svg)
+
+> 💡 **In plain words:** a variable is a labelled box. You put something in it (`price = 29.99`) and use the label later. The **data type** is what kind of thing is in the box: a number, some text, true/false.
 
 A variable is a name for a value. Python works out the type itself.
 
@@ -81,6 +89,8 @@ print(f"Welcome, {name}!")             # f-string: Welcome, Asha!
 
 ## 4. Lists
 
+> 💡 **In plain words:** a list is a shopping list: items in order, you can add, remove and go through them one by one.
+
 A list is an ordered collection.
 
 ```python
@@ -101,6 +111,8 @@ print(prices == sorted(prices))   # False: is the list already sorted ascending?
 That last line is exactly how you will test the "sort by price" feature in Selenium.
 
 ## 5. Dictionaries
+
+> 💡 **In plain words:** a dictionary is a phone book: you look up a **key** (a name) to get its **value** (a number), instantly, without reading the whole book.
 
 A dictionary stores key-value pairs, like a row of test data.
 
@@ -148,6 +160,8 @@ else:
 Comparison operators: `==`, `!=`, `<`, `<=`, `>`, `>=`. Logical: `and`, `or`, `not`.
 
 ## 7. Loops
+
+> 💡 **In plain words:** a loop is telling a helper "for every parcel in this pile, check the address". You write the instruction once; the computer repeats it for each item.
 
 ```python
 # for loop over a list

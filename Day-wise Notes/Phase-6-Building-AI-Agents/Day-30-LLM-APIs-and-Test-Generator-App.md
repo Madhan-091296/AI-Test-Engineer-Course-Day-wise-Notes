@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 6: Building AI Agents
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 So far you have used AI through chat apps. Today you call an LLM from your own code, which is what turns AI from a helper into a tool you build. You will make a small web app with Streamlit: paste a requirement, get test cases back as an Excel file.
@@ -22,9 +24,15 @@ So far you have used AI through chat apps. Today you call an LLM from your own c
 
 **Before you start.** Day 16 done. Claude API access: run `ant auth login` (a Claude Console account) or create an API key at https://console.anthropic.com and set it as the `ANTHROPIC_API_KEY` environment variable. `pip install anthropic streamlit pandas openpyxl pydantic`.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** Your team writes about 40 user stories a sprint, and test cases for each take an hour. You build a small internal web app: paste a story, click a button, get draft test cases in your team's format, already in Excel. A tester still reviews them, but the first draft now takes seconds. This is the most common first "AI project" testers build at work.
+
 ## 1. LLM APIs
 
 ![LLM API app flow](../images/d32-llm-api.svg)
+
+> 💡 **In plain words:** a chat website is like eating at the restaurant. The **API** is the restaurant's delivery service: your own program places the order and gets the answer back, so it can do it 500 times in a loop.
 
 The chat apps you used call the same models through an API. Calling it yourself gives you:
 
@@ -35,6 +43,8 @@ The chat apps you used call the same models through an API. Calling it yourself 
 Main providers: Anthropic (Claude), Google (Gemini), OpenAI (GPT), plus open models you can run yourself. The concepts are the same everywhere; these notes use the Anthropic Python SDK.
 
 ## 2. Keys and authentication
+
+> 💡 **In plain words:** an **API key** is a credit card for the AI service: anyone who sees it can spend your money. Never paste it in code or share it; keep it in a safe place on your own computer.
 
 - Never put an API key in code, notebooks or Git. Anyone with the key can spend your money.
 - Use `ant auth login` (stores a sign-in the SDK picks up automatically) or the `ANTHROPIC_API_KEY` environment variable.
@@ -83,6 +93,8 @@ Key parts:
 - **response.content:** a list of blocks; read the `text` ones.
 
 ## 4. Structured output: JSON you can trust
+
+> 💡 **In plain words:** structured output is asking for a filled-in form instead of a free-text letter: every answer comes back in the same boxes (title, steps, expected result), so your program can read it.
 
 Free text is hard to put into Excel. Ask for output that matches a schema. With the SDK you can describe the shape as a Pydantic model and get a validated Python object back:
 
@@ -137,6 +149,8 @@ tools = [{
 The model never runs anything itself: your code decides whether and how to run the tool.
 
 ## 6. Cost, limits and errors
+
+> 💡 **In plain words:** you pay per **token**, roughly per word read and written, like a taxi meter that runs for both the question and the answer. Long prompts and long answers cost more.
 
 - **Cost** = input tokens × input price + output tokens × output price (prices per million tokens on the provider's pricing page). Log `response.usage` to track spend.
 - **Rate limits:** a maximum number of requests and tokens per minute. Exceeding them returns HTTP 429. The SDK retries automatically a couple of times.

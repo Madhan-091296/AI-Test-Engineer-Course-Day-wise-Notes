@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 6: Building AI Agents
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 LangChain and LangGraph are the most widely used Python frameworks for building LLM applications and agents, and they appear in many AI job descriptions. Today you learn what each one adds over calling the model directly, build the same kinds of tools you built on Days 30 to 34 with them, and learn how to **test** framework-based apps with fake models.
@@ -23,7 +25,13 @@ LangChain and LangGraph are the most widely used Python frameworks for building 
 
 **Before you start.** Days 30 to 34 done. Code: [Phase 6 demo `frameworks/`](../../Phase-wise%20Demos/Phase-6-AI-Agents/frameworks/). `pip install langchain langgraph langchain-anthropic langchain-aws chromadb`.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** Your company builds AI features with LangChain and LangGraph, two popular toolkits. You join as the tester and must understand how the pieces connect so you can test each one: the prompt, the document search, the steps of the workflow, and the pause where a human approves.
+
 ## 1. Where the frameworks fit
+
+> 💡 **In plain words:** **LangChain** is a box of LEGO bricks for AI apps (a prompt brick, a model brick, a search brick) that snap together. **LangGraph** is the instruction booklet for bigger builds: which step comes next, where to wait for a person, how to resume tomorrow.
 
 | Layer | What it is | Example |
 | --- | --- | --- |
@@ -51,6 +59,8 @@ LangChain and LangGraph are the most widely used Python frameworks for building 
 ### LCEL: joining blocks with `|`
 
 ![LCEL chain](../images/d36a-lcel.svg)
+
+> 💡 **In plain words:** the `|` symbol is a conveyor belt: the output of one station goes straight into the next, `prompt | model | parser`, like ingredients going from washing to cutting to cooking.
 
 LCEL (LangChain Expression Language) connects runnables into a chain. The output of one becomes the input of the next.
 
@@ -102,6 +112,8 @@ cases = chain_2.invoke({"count": 3, "requirement": "..."})        # a Cases obje
 Prefer `with_structured_output()` with models that support it; use the parser for models that do not, and in tests with fake models.
 
 ### Retrievers and a RAG chain
+
+> 💡 **In plain words:** a **retriever** is a librarian: you ask a question and it brings back the 3 most relevant pages from your company's documents, so the AI answers from them instead of guessing.
 
 A retriever is any runnable that turns a query into documents. The demo wraps Chroma in a `BaseRetriever`:
 
@@ -157,6 +169,8 @@ Everything else stays the same. The demo's `frameworks/models.py` picks the mode
 ## 3. LangGraph: workflows as graphs
 
 ![LangGraph workflow](../images/d36a-langgraph.svg)
+
+> 💡 **In plain words:** a graph is a flowchart that runs: boxes are steps, arrows decide what comes next ("if there are questions, stop and ask a human; otherwise continue").
 
 | Concept | Meaning |
 | --- | --- |

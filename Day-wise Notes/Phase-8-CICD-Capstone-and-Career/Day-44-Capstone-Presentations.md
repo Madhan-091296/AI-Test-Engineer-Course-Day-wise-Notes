@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 8: CI/CD, Capstone and Career
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 The first half of today finishes the capstone; the second half is presentations with peer review. Presenting your work clearly is a job skill in its own right: in interviews and at work, people judge your testing by how well you explain what you did, what you found and what it means.
@@ -18,6 +20,10 @@ The first half of today finishes the capstone; the second half is presentations 
 2. Demo live and handle a demo going wrong.
 3. Present metrics honestly, including limitations.
 4. Give and receive useful peer feedback.
+
+## At work: where today's skill is used
+
+> 🏢 **At work.** You will regularly demo your work to people who are not testers: managers, product owners, clients. They want to know what problem you solved, how well it works and what is still risky, in a few minutes. Today you practise exactly that.
 
 ## 1. Final checklist before presenting
 
@@ -45,6 +51,8 @@ The first half of today finishes the capstone; the second half is presentations 
 **Honesty wins:** stating limits ("the judge's agreement with my labels was 0.62 kappa, acceptable but not strong") builds more trust than claiming perfection.
 
 ## 3. Handling a failed demo
+
+> 💡 **In plain words:** a failed live demo is like a flat tyre on the way to a meeting: stay calm, use the spare (a recording or screenshots), and explain what happened. Interviewers and managers notice how you handle it.
 
 Stay calm, say what should have happened, switch to your backup screenshots or recording, and if useful, debug for 30 seconds aloud: showing how you investigate a failure is a good demonstration of a tester's skills.
 

@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 4: AI-Assisted Automation
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 Today you bring everything together into **Framework v1**: a hybrid framework (Page Object Model + Pytest + data-driven tests + keyword-style reusable actions) with reporting, logging and an AI code review step. This is the Phase 4 mini project, and it is the base of your capstone.
@@ -22,9 +24,15 @@ Today you bring everything together into **Framework v1**: a hybrid framework (P
 
 **Before you start.** Days 19, 20, 23 and 24 done. Choose Selenium (Day 20 skeleton) or Playwright (Days 23 and 24) as your engine; the structure is the same.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** Your manager asks you to present the automation framework to a new team that will start using it next month. They will ask: how is it organised, how do I add a test, where are the reports, how does it run in CI? A good framework answers these questions on its own, and that is what you finish today.
+
 ## 1. Framework types
 
 ![Hybrid framework](../images/d27-hybrid.svg)
+
+> 💡 **In plain words:** framework types are like ways to organise a library: by step-by-step instructions (scripts), by data tables (data-driven), by keywords anyone can read (keyword-driven), or a sensible mix (hybrid).
 
 | Type | Idea | Example |
 | --- | --- | --- |
@@ -110,6 +118,8 @@ class InventoryPage:
 Tests then assert with `expect(inventory.title).to_have_text("Products")`. Because Playwright locators are lazy, they can be created in `__init__` safely.
 
 ## 4. Allure reporting
+
+> 💡 **In plain words:** an Allure report is the dashboard of a car: at a glance you see what passed, what failed, how long it took, with screenshots and steps, instead of reading raw logs.
 
 Allure produces a rich, interactive report: steps, attachments, history, categories.
 

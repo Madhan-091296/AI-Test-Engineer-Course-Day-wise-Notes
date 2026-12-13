@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 5: API, Performance, Mobile and Visual Testing
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 Today you turn yesterday's Postman checks into an automated Python suite with Requests and Pytest, add JSON schema validation, and use AI to generate API tests from an OpenAPI (Swagger) specification. You will automate 15 API checks.
@@ -21,6 +23,10 @@ Today you turn yesterday's Postman checks into an automated Python suite with Re
 5. Generate API tests from a specification with AI and review them.
 
 **Before you start.** Day 26 done. `pip install requests pytest jsonschema`.
+
+## At work: where today's skill is used
+
+> 🏢 **At work.** The backend team ships an API with 60 endpoints and a Swagger document. You have a week. Testing each one by hand in Postman would take the whole week and would have to be repeated every release. With Python and an AI assistant you build an automated API suite that runs on every code change.
 
 ## 1. Requests basics
 
@@ -132,6 +138,8 @@ The `booking_id` fixture makes each test independent: it creates its own data an
 
 ## 3. JSON Schema validation
 
+> 💡 **In plain words:** a JSON Schema is a form template: it says which boxes must be filled, with what type of answer. Validating a response against it catches a missing field or a number that suddenly became text.
+
 A schema describes the expected structure: fields, types and required keys. It catches contract changes (a field renamed, a number sent as text) that value checks miss.
 
 ```python
@@ -164,6 +172,8 @@ validate(instance=response.json(), schema=BOOKING_SCHEMA)   # raises ValidationE
 ```
 
 ## 4. OpenAPI (Swagger) specifications
+
+> 💡 **In plain words:** an OpenAPI file is the restaurant's full menu with ingredients: every endpoint, what to send and what comes back. Tools and AI can read it to generate tests.
 
 An **OpenAPI specification** is a machine-readable description of an API: endpoints, methods, parameters, request and response schemas, status codes and auth. Swagger UI turns it into interactive documentation.
 

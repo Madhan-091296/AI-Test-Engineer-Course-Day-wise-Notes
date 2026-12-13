@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 7: Testing AI Systems and Evals
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 Until now you used AI to test software. From today you test AI software itself: chatbots, RAG apps and agents. Their output changes between runs and has no single "correct" string, so classic pass/fail assertions are not enough. Today you learn how test strategy changes, what metrics to use, and you build the most important asset in AI testing: a golden dataset.
@@ -22,7 +24,13 @@ Until now you used AI to test software. From today you test AI software itself: 
 
 **Before you start.** Days 5, 30 and 31 done.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** Your company launches a customer-support chatbot. You ask it the same question twice and get two different (both correct) answers, so your usual "expected result equals actual result" test fails. Testing AI needs a different approach: test sets of real questions, scoring instead of exact matches, and thresholds instead of 100%.
+
 ## 1. Why AI output is non-deterministic
+
+> 💡 **In plain words:** asking an AI the same question twice is like asking two good teachers: the wording differs but both answers can be right. So you check the *meaning*, not the exact words.
 
 - The model samples each next token from a probability distribution (Day 5), so the same input can give different wording, and sometimes different facts.
 - Providers update models; behaviour can change even when your code did not.
@@ -50,6 +58,8 @@ What stays the same: requirements, risk-based thinking, test design techniques, 
 ## 3. Golden datasets
 
 ![Golden dataset flow](../images/d37-golden-dataset.svg)
+
+> 💡 **In plain words:** a golden dataset is an answer key for an exam: a fixed list of questions with what a correct answer must contain, agreed by experts. You re-run the same exam every time the AI changes.
 
 A **golden dataset** is a reviewed set of inputs with the expected behaviour for each. It is your regression suite for AI.
 
@@ -85,6 +95,8 @@ A **golden dataset** is a reviewed set of inputs with the expected behaviour for
 | Agent | Correct tool choice and arguments; task success; number of steps; safe behaviour with dangerous instructions (Day 41) |
 
 ## 5. Metrics
+
+> 💡 **In plain words:** instead of pass/fail for one test, you get a report card: "92% of answers correct, 0 critical mistakes, 1.8 seconds on average", and you decide which grades are good enough to release.
 
 | Metric | Question | How to measure |
 | --- | --- | --- |

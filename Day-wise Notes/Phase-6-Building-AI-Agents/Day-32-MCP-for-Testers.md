@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 6: Building AI Agents
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 Yesterday you wrote tools inside your own agent. MCP is a standard way to give tools to *any* AI client (Claude Desktop, Claude Code, VS Code Copilot and others) without writing an agent loop. Today you drive a browser in plain English with the Playwright MCP server, then build a small MCP server that lets an AI run your test suite.
@@ -22,9 +24,15 @@ Yesterday you wrote tools inside your own agent. MCP is a standard way to give t
 
 **Before you start.** Day 31 done. Node.js 18+ (for `npx`), and one MCP-capable client: Claude Desktop, Claude Code, or VS Code with GitHub Copilot in agent mode. `pip install "mcp[cli]"`.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** Your team uses Claude Code, Claude Desktop and VS Code. Instead of building a separate plug-in for each one, you build one MCP server that lets any of them list and run your test suite. A developer types "run the checkout tests and tell me what failed" in their editor, and it works.
+
 ## 1. What MCP is
 
 ![MCP layers](../images/d34-mcp.svg)
+
+> 💡 **In plain words:** MCP is a universal charging cable for AI. Before USB-C every phone needed its own charger; with MCP, one "plug" lets any AI assistant connect to any tool (a browser, a database, your test runner).
 
 Before MCP, every AI app needed custom code for every tool (Jira, GitHub, browsers, databases). **MCP (Model Context Protocol)** is an open standard, like a USB port for AI: a tool provider writes one **MCP server**, and every MCP-capable AI app can use it.
 
@@ -58,6 +66,8 @@ Servers run **locally** (started by the host as a process, talking over standard
 Check each server's official documentation for current setup steps; this area changes quickly.
 
 ## 3. How Playwright MCP sees a page
+
+> 💡 **In plain words:** the AI does not look at the screen like you do; it reads a structured list of what is on the page ("button: Login", "textbox: Username"), like a blind user's screen reader.
 
 Playwright MCP gives the model an **accessibility snapshot**: a structured text tree of roles and names (button "Login", textbox "Username"), with references the model uses to click and type. This is more reliable and cheaper than screenshots, and it is the same idea as Playwright's `get_by_role` locators.
 
@@ -111,6 +121,8 @@ MCP servers can act with your permissions, so treat them like installing softwar
 ## 6. Testing MCP servers with the MCP Inspector
 
 ![MCP Inspector testing flow](../images/d34-mcp-inspector.svg)
+
+> 💡 **In plain words:** the MCP Inspector is a testing bench for MCP servers, like a mechanic's diagnostic machine: you plug the server in, see every tool it offers and try each one by hand.
 
 The **MCP Inspector** is the official developer tool for MCP servers: a web page (or command line) that connects to your server exactly like an AI client would, so you can list and call its tools by hand. For a tester it is what Postman is for an API: you check the server works **before** an AI ever uses it.
 

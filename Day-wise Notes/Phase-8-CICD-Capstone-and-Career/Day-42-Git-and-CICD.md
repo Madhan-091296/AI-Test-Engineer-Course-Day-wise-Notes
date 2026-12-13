@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 8: CI/CD, Capstone and Career
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 Tests that only run on your laptop protect nobody. Today you put your framework and eval suite in Git, run them automatically in a CI/CD pipeline on every change and on a schedule, publish reports as artifacts, and add an eval gate that blocks a release when AI quality drops. You also get the basics of Docker, Kubernetes and cloud test environments.
@@ -22,7 +24,13 @@ Tests that only run on your laptop protect nobody. Today you put your framework 
 
 **Before you start.** A GitHub account and Git installed (`git --version`). Your Day 25 framework and Day 40 eval suite.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** Every time a developer saves code to GitHub, your tests run automatically, and the change cannot be merged if they fail. Nobody has to remember to run them, and bugs are caught within minutes of being written. Setting this up is called CI, and every product company uses it.
+
 ## 1. Git essentials
+
+> 💡 **In plain words:** Git is a time machine plus a shared notebook for code: every saved change (a **commit**) can be seen and undone, and a **branch** lets you try something without disturbing everyone else's copy.
 
 ```bash
 git config --global user.name "Your Name"
@@ -60,6 +68,8 @@ auth/
 ## 2. CI/CD
 
 ![CI/CD pipeline](../images/d42-ci.svg)
+
+> 💡 **In plain words:** CI is a quality gate at a factory: every new part is inspected automatically the moment it is made, not at the end of the year. CD then ships the approved parts to customers automatically.
 
 - **Continuous integration (CI):** every change is merged often and automatically built and tested.
 - **Continuous delivery / deployment (CD):** every change that passes is automatically ready to release (delivery) or released (deployment).
@@ -184,6 +194,8 @@ pipeline {
 ```
 
 ## 5. Docker, Kubernetes and cloud environments
+
+> 💡 **In plain words:** a Docker container is a lunch box packed at home: everything the app needs is inside, so it tastes the same whether you open it at the office, at school or on the train (any computer).
 
 **Docker** packages an application and everything it needs into an **image**; a running image is a **container**. For testers: the same test environment everywhere ("works on my machine" disappears).
 

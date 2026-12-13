@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 6: Building AI Agents
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 Many companies run their AI features on **Amazon Bedrock**, AWS's managed service for foundation models, so testers increasingly need to call it, test it and read its agent traces. Today you call Claude on Bedrock three ways, build a **Bedrock Agent** whose actions run on your laptop, read its traces, and learn how to test Bedrock-based apps, including offline tests that check every request against AWS's own API definitions.
@@ -23,7 +25,13 @@ Many companies run their AI features on **Amazon Bedrock**, AWS's managed servic
 
 **Before you start.** Days 30 to 35 done. Code: [Phase 6 demo `bedrock/`](../../Phase-wise%20Demos/Phase-6-AI-Agents/bedrock/). An AWS account (a sandbox or course account is best), the AWS CLI configured (`aws configure` or SSO), `pip install boto3 anthropic langchain-aws`. The offline tests need no AWS account.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** Your company runs everything on Amazon Web Services and the security team says customer data must not leave the company's AWS account. So the AI features use Claude through Amazon Bedrock instead of directly. As the tester you must know how it is called, how its agents work, and how to test it without spending a fortune.
+
 ## 1. What Amazon Bedrock is
+
+> 💡 **In plain words:** Bedrock is a food court inside your own office building (your AWS account): many AI models are available at different counters, and you pay through the company's existing AWS bill and rules.
 
 | Feature | What it means |
 | --- | --- |
@@ -95,6 +103,8 @@ Same code as Day 30, so the copilot project can switch between the Claude API an
 
 ## 3. Knowledge Bases and Guardrails
 
+> 💡 **In plain words:** a **Knowledge Base** is a ready-made librarian for your documents. **Guardrails** are a security guard at the door who checks every question and answer against your rules (no personal data, no off-topic advice).
+
 **Knowledge Bases** are managed RAG: you point Bedrock at documents (for example in S3), it chunks, embeds and stores them in a vector store, and answers with citations.
 
 ```python
@@ -121,6 +131,8 @@ print(r["action"])          # "GUARDRAIL_INTERVENED" or "NONE"
 Testers test guardrails like a feature: does it block the attacks (Day 41 red-team set), and does it let normal questions through (no over-blocking)?
 
 ## 4. Bedrock Agents
+
+> 💡 **In plain words:** a Bedrock Agent is an assistant AWS runs for you: you write its job description and the list of actions it may request; AWS runs the think-act-observe loop.
 
 A **Bedrock Agent** is a managed agent: AWS runs the decide → act → observe loop (Day 31) for you.
 

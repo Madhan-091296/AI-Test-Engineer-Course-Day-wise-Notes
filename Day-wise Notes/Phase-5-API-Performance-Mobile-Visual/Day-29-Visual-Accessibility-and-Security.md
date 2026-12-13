@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 5: API, Performance, Mobile and Visual Testing
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 Functional tests miss three kinds of problems: things that look wrong, things some users cannot use, and things attackers can abuse. Today you get a working introduction to visual regression, accessibility (WCAG with axe-core), security awareness (OWASP Top 10) and SQL for testers. Then the Phase 5 review.
@@ -22,7 +24,13 @@ Functional tests miss three kinds of problems: things that look wrong, things so
 
 **Before you start.** Days 23 and 27 done. `pip install pillow axe-playwright-python`.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** Three bugs reach production in one month: a button hidden behind an image on small screens, a form a blind user cannot complete with a screen reader, and a search box that leaks other customers' data when you type a special code. Visual, accessibility and security testing catch exactly these.
+
 ## 1. Visual testing
+
+> 💡 **In plain words:** visual testing is a "spot the difference" game played by a computer: it compares today's screenshot with an approved one and highlights every changed pixel.
 
 Functional tests check that a button exists; they do not notice that it is white on white, overlapping another element, or pushed off screen.
 
@@ -40,6 +48,8 @@ Rules: fixed viewport size, same browser and OS for baselines, mask dynamic regi
 ## 2. Accessibility (a11y)
 
 ![POUR principles](../images/d31-pour.svg)
+
+> 💡 **In plain words:** accessibility means everyone can use the product, including people who are blind, deaf, colour-blind or cannot use a mouse, the way ramps and lifts make a building usable by everyone.
 
 About one in six people has a disability. Accessibility is also a legal requirement in many countries and for government sites (in India, the GIGW guidelines and the Rights of Persons with Disabilities Act).
 
@@ -63,6 +73,8 @@ About one in six people has a disability. Accessibility is also a legal requirem
 
 ![OWASP Top 10](../images/d31-owasp.svg)
 
+> 💡 **In plain words:** security testing is checking the locks, windows and alarm of a house the way a burglar would, before a real burglar does.
+
 The **OWASP Top 10** lists the most critical web application security risks (2021 edition):
 
 | # | Risk | Tester-level check |
@@ -81,6 +93,8 @@ The **OWASP Top 10** lists the most critical web application security risks (202
 Testers are not penetration testers, but they should run these basic checks and report findings. **Only test applications you are authorised to test.** Tools for deeper work: OWASP ZAP and Burp Suite.
 
 ## 4. SQL for testers
+
+> 💡 **In plain words:** SQL is asking the database questions in a strict language: "show me every order from yesterday that has no payment". Testers use it to check data behind the screen.
 
 Testers use SQL to check that the UI or API stored the right data, to find test data, and to set up data.
 

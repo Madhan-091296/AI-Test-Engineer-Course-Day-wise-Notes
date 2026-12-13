@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 6: Building AI Agents
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 What if test cases written in plain English could run by themselves? Today you build a runner where an agent reads English test steps, turns them into Playwright actions, checks the expected result, and writes a pass/fail report with logs. You also add self-healing locators: when a locator breaks, an LLM suggests a replacement. Then you discuss honestly where this works and where it does not.
@@ -23,7 +25,13 @@ What if test cases written in plain English could run by themselves? Today you b
 
 **Before you start.** Days 31 and 32 done.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** The product owner writes acceptance tests in plain English: "Log in as a standard user, add the backpack, check out, and confirm the order." Instead of a tester translating each one into code, an AI agent runs them in a real browser. When a button's id changes, a healer suggests the fix. You stay in charge: you review every plan, test and fix before it is used.
+
 ## 1. Plain-English tests
+
+> 💡 **In plain words:** a plain-English test is giving a new colleague written instructions instead of a script. They work out how to follow them on the screen; you check that they reached the right result.
 
 ```
 Test: Checkout requires a postal code
@@ -65,6 +73,8 @@ So you **measure** these agents like any other system under test.
 
 ![Self-healing locator](../images/d35-self-healing.svg)
 
+> 💡 **In plain words:** self-healing is like a delivery driver whose address changed from "No. 12" to "Flat 12A": instead of failing, they find the right door from other clues. You must still check they knocked on the *right* door.
+
 Scripted tests break when a locator changes (`#login-button` becomes `#btn-login`). Self-healing tries to repair this at run time:
 
 1. Try the original locator.
@@ -78,6 +88,8 @@ Danger: a heal can silently click the *wrong* element and turn a real bug into a
 ## 4. Playwright Test Agents: from story to suite
 
 ![Playwright Test Agents flow](../images/d33-playwright-agents.svg)
+
+> 💡 **In plain words:** the three agents are a small team: the **planner** walks the app and writes a test plan, the **generator** turns the plan into test code, and the **healer** repairs tests that broke. You are the manager who approves each step.
 
 Playwright (version 1.56 and later) ships three ready-made AI agents for **Playwright Test** (the TypeScript/JavaScript test runner). They run inside an AI coding tool (Claude Code, VS Code with GitHub Copilot, Codex, OpenCode) and use Playwright's own MCP server for browser and test tools.
 

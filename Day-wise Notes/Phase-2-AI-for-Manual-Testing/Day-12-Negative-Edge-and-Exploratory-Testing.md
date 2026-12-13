@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 2: AI for Manual Testing
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 Scripted tests check what you expected. Exploratory testing finds what nobody expected, and it is where experienced testers find the most serious bugs. Today you learn structured exploratory testing with charters and heuristics, and how to use AI as a brainstorming partner ("what would break this?").
@@ -22,7 +24,13 @@ Scripted tests check what you expected. Exploratory testing finds what nobody ex
 
 **Before you start.** Day 3 done.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** Release is Friday and every scripted test passes. You get one hour of free exploration on the new checkout. In 20 minutes you discover that pressing the browser's Back button after paying charges the card twice. Scripted tests follow a map; exploratory testing is how you find the roads nobody drew.
+
 ## 1. Negative and edge testing
+
+> 💡 **In plain words:** **negative testing** is trying the wrong key in the lock to make sure it stays locked. **Edge testing** is the very first and last step of a staircase, where people trip.
 
 - **Negative testing:** invalid input or actions. The system must reject them gracefully: a clear message, no crash, no corrupted data.
 - **Edge testing:** valid but unusual conditions at the extremes: maximum length, first or last item, zero, midnight, leap day.
@@ -41,6 +49,8 @@ Negative and edge testing ideas by area:
 | Data states | Empty list, one item, maximum items, deleted item still in cart |
 
 ## 2. Exploratory testing
+
+> 💡 **In plain words:** exploratory testing is a detective walking the crime scene: learning, guessing and testing at the same time, writing down every clue, instead of following a fixed checklist.
 
 Exploratory testing is simultaneous learning, test design and test execution. It is not random clicking: it is focused by a **charter** and limited by **time**.
 
@@ -77,6 +87,8 @@ Ideas for next session:
 ## 3. Heuristics
 
 ![SFDIPOT heuristic](../images/d12-sfdipot.svg)
+
+> 💡 **In plain words:** a heuristic is a rule of thumb, like a doctor's "check the usual suspects first". Memorable lists (for example, think about Users, Data, Time, Interruptions) help you remember what to try.
 
 Heuristics are memory aids for test ideas.
 

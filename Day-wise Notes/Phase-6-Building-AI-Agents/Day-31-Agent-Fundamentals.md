@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 6: Building AI Agents
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 An AI agent is an LLM in a loop: it decides what to do, uses a tool, looks at the result, and repeats until the task is done. Today you learn how agents work and build one in Python that opens a web page with Playwright, explores it, and proposes test cases.
@@ -23,7 +25,13 @@ An AI agent is an LLM in a loop: it decides what to do, uses a tool, looks at th
 
 **Before you start.** Days 23 and 30 done. `pip install anthropic playwright` and `playwright install chromium`.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** A new web app arrives with no documentation and the release is next week. Instead of clicking through every page yourself, you start an AI agent that opens the site, clicks around, notes what it finds and proposes test ideas, while you watch and check its work. You also give the agent safe "tools", for example one that searches test results and one that drafts bugs only after you approve.
+
 ## 1. What an agent is
+
+> 💡 **In plain words:** a chatbot answers one question. An **agent** is more like a junior assistant given a goal ("explore this site and list what to test"): it decides the next step itself, uses tools, looks at the result and keeps going until done.
 
 | | Chatbot | Workflow | Agent |
 | --- | --- | --- | --- |
@@ -35,6 +43,8 @@ An AI agent is an LLM in a loop: it decides what to do, uses a tool, looks at th
 ## 2. The agent loop
 
 ![Agent loop](../images/d33-agent-loop.svg)
+
+> 💡 **In plain words:** the loop is how you find a light switch in a dark room: reach out (act), feel what you touched (observe), decide where to reach next (think), repeat until the light is on.
 
 ```
           ┌──────────────────────────────────────────┐
@@ -62,6 +72,8 @@ Task → [ LLM decides ] → tool call → [ your code runs tool ] → result (o
 
 ## 3. Tools
 
+> 💡 **In plain words:** tools are the agent's hands. The model can only *ask* for a tool ("please open this page"); your program decides whether to do it and hands back the result.
+
 A tool definition has a **name**, a **description** (the model reads this to decide when to use it, so write it carefully), and an **input schema** (JSON Schema of the arguments).
 
 Good tool design:
@@ -86,6 +98,8 @@ Agents complement scripted tests; they do not replace your regression suite.
 ## 5. Tool development: tools an agent can trust
 
 ![One tool definition, every platform](../images/d31-tool-development.svg)
+
+> 💡 **In plain words:** designing a tool for an AI is like designing a vending machine for the public: clear labels, it refuses wrong coins politely, it never gives out two items for one payment, and the expensive items need a staff member's key.
 
 Tools are the agent's hands. When an agent misbehaves in a real project, the cause is very often a tool: a vague description, so the model picks the wrong one; an error it cannot understand; an output so large it pushes the task out of the context; or an action that changes data with nobody checking. Building tools well is its own skill, and testers are well placed to own it, because a tool is an API with an unusual client.
 

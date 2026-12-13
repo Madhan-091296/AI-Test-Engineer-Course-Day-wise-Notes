@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 2: AI for Manual Testing
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 Most bugs start in requirements, not in code. Today you learn to review a requirement like a tester, finding ambiguities, gaps and missing edge cases, and to use AI to do this faster. The output is a list of clarification questions, the most valuable document a tester can produce before development starts.
@@ -22,6 +24,10 @@ Most bugs start in requirements, not in code. Today you learn to review a requir
 
 **Before you start.** Day 6 prompt library ready.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** The product owner writes: "Users should be able to cancel orders quickly." Cancel until when, before shipping or before delivery? Is the refund full? What does "quickly" mean? If nobody asks, the developer guesses, and you find the gap after it is built, which costs ten times more. Testers who ask these questions early are some of the most valued people on a team.
+
 ## 1. Where requirements come from
 
 | Document | What it contains | Typical author |
@@ -35,6 +41,8 @@ Most bugs start in requirements, not in code. Today you learn to review a requir
 In Agile teams you mostly see user stories, designs and API specs.
 
 ## 2. What makes a requirement testable
+
+> 💡 **In plain words:** a testable requirement is one where two people would agree on pass or fail. "The page loads fast" is an opinion; "the page loads in under 2 seconds on 4G" can be checked.
 
 A testable requirement is:
 
@@ -61,6 +69,8 @@ A testable requirement is:
 ## 3. Using AI for requirement analysis
 
 ![Requirement review flow](../images/d08-requirement-review.svg)
+
+> 💡 **In plain words:** AI is a tireless second reader: it lists unclear words and missing cases very quickly. You still decide which questions matter, because it does not know your business.
 
 AI is good at reading carefully and listing possibilities. It does not know your business, so it will guess. Your prompt must stop the guessing.
 

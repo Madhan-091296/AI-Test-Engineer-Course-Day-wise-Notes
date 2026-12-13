@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 2: AI for Manual Testing
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 Today you see the AI features built into the tools testers use at work (Jira, TestRail, Zephyr, Xray, Testim and similar), then you complete the Phase 2 mini project: a full manual test pack for one application, made with AI and checked with a review checklist. This mini project counts towards your grade (20%, together with Day 25).
@@ -19,7 +21,13 @@ Today you see the AI features built into the tools testers use at work (Jira, Te
 
 **Before you start.** Days 8 to 13 done.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** Your company's test management tool just switched on "AI-generated test cases". Your manager asks you to evaluate it: can the team trust it? You will judge it the way you judge any new tool: what does it do well, where does it invent things, and what must a human still check?
+
 ## 1. AI features in testing tools
+
+> 💡 **In plain words:** a built-in AI feature is like a new intern who works very fast: it saves hours, but you review everything it hands in until it has earned your trust, and you keep reviewing the important things.
 
 Vendors add and rename AI features often. Check each tool's current documentation before relying on a specific feature.
 

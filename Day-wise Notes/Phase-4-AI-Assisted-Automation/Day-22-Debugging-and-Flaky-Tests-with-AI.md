@@ -2,6 +2,8 @@
 
 AI Test Engineer Course · Phase 4: AI-Assisted Automation
 
+📖 New word? Look it up in the [Glossary](../Glossary.md).
+
 ## Day at a glance
 
 A failing test is either a real bug, a broken test, or a flaky test. Telling these apart quickly is one of the most valuable automation skills. Today you learn a debugging method, the common causes of flakiness, and how to feed stack traces, DOM snippets and logs to AI to find root causes faster.
@@ -22,6 +24,10 @@ A failing test is either a real bug, a broken test, or a flaky test. Telling the
 
 **Before you start.** Days 18 to 21 done.
 
+## At work: where today's skill is used
+
+> 🏢 **At work.** The overnight run shows 12 red tests. Are they real bugs, broken tests, or a slow test server? Developers will not look until you tell them which. Reading error messages quickly and spotting "flaky" tests is one of the most useful everyday skills in an automation job.
+
 ## 1. Failure triage
 
 ![Failure triage](../images/d24-triage.svg)
@@ -35,6 +41,8 @@ When a test fails, ask in this order:
 5. **Does it pass and fail randomly** with no code change? It is **flaky**: find the cause, do not just re-run.
 
 ## 2. Reading a stack trace
+
+> 💡 **In plain words:** a stack trace is a trail of footprints leading to the crash. Read it from the bottom for the error message, then find the first line that points to your own code: that is where to look.
 
 Read from the **bottom up**: the last line is the error; the lines above show where it happened. Find the deepest line in **your** code.
 
@@ -65,6 +73,8 @@ Reading: the wait for `_FIRST_NAME` timed out inside `fill_details`. Either the 
 | `AssertionError` | Actual result differs from expected | Product bug or outdated expectation: compare with manual behaviour |
 
 ## 4. Flaky tests
+
+> 💡 **In plain words:** a flaky test is a smoke alarm that sometimes goes off for burnt toast: people start ignoring it, and then they ignore the real fire too. Fix or quarantine flaky tests quickly.
 
 A **flaky test** passes and fails on the same code. Flaky tests destroy trust: teams start ignoring red builds.
 
